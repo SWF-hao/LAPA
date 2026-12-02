@@ -1,0 +1,61 @@
+{
+ "task": {
+  "domain": "cube",
+  "G": 150,
+  "h": 0,
+  "eval_seed": 111,
+  "index": 38,
+  "row": 1822087
+ },
+ "source": "server C re-run, visualization only",
+ "report": {
+  "flat": {
+   "success": false,
+   "steps": 300,
+   "n_frames": 12,
+   "row": 1822087,
+   "es": 111,
+   "idx": 38
+  },
+  "hier": {
+   "success": false,
+   "steps": 300,
+   "n_frames": 12,
+   "row": 1822087,
+   "es": 111,
+   "idx": 38
+  },
+  "kappa": {
+   "success": false,
+   "steps": 300,
+   "n_frames": 12,
+   "row": 1822087,
+   "es": 111,
+   "idx": 38
+  },
+  "relabel": {
+   "success": false,
+   "steps": 300,
+   "n_frames": 12,
+   "row": 1822087,
+   "es": 111,
+   "idx": 38
+  },
+  "phidemo": {
+   "success": false,
+   "steps": 300,
+   "n_frames": 12,
+   "row": 1822087,
+   "es": 111,
+   "idx": 38
+  },
+  "r1": {
+   "success": true,
+   "steps": 40,
+   "n_frames": 2,
+   "row": 1822087,
+   "es": 111,
+   "idx": 38
+  }
+ }
+}

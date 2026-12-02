@@ -1,0 +1,39 @@
+{
+ "task": {
+  "domain": "antmaze",
+  "model": "hjepa_l2",
+  "checkpoint": 42,
+  "task_set": "E",
+  "shard": 1,
+  "local_index": 5,
+  "global_index": 30
+ },
+ "source": "server C re-run, visualization only",
+ "budget": 350,
+ "report": {
+  "hier": {
+   "success": false,
+   "steps": 350,
+   "drawn_steps": 350,
+   "logged_success": false
+  },
+  "phidemo": {
+   "success": false,
+   "steps": 350,
+   "drawn_steps": 350,
+   "logged_success": false
+  },
+  "l1demo": {
+   "success": false,
+   "steps": 350,
+   "drawn_steps": 350,
+   "logged_success": false
+  },
+  "r1": {
+   "success": true,
+   "steps": 288,
+   "drawn_steps": 291,
+   "logged_success": true
+  }
+ }
+}

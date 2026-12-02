@@ -1,0 +1,29 @@
+{
+ "task": {
+  "domain": "fourroom",
+  "model": "hjepa_l2",
+  "checkpoint": 42,
+  "task_set": "X3_85",
+  "shard": 0,
+  "index": 6
+ },
+ "source": "server B re-run, visualization only",
+ "budget": 240,
+ "report": {
+  "hier": {
+   "success": false,
+   "steps": 240,
+   "logged_success": false
+  },
+  "phidemo": {
+   "success": false,
+   "steps": 240,
+   "logged_success": false
+  },
+  "r1": {
+   "success": true,
+   "steps": 123,
+   "logged_success": true
+  }
+ }
+}

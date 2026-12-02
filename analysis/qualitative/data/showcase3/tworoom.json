@@ -1,0 +1,47 @@
+{
+ "task": {
+  "domain": "tworoom",
+  "G": 100,
+  "h": 0,
+  "eval_seed": 123,
+  "index": 11
+ },
+ "report": {
+  "flat": {
+   "exact": true,
+   "d_lat_max": 0.002451980719342828,
+   "steps": 200,
+   "success": false
+  },
+  "hier": {
+   "exact": true,
+   "d_lat_max": 0.0036763891112059355,
+   "steps": 200,
+   "success": false
+  },
+  "kappa": {
+   "exact": true,
+   "d_lat_max": 0.003449319861829281,
+   "steps": 200,
+   "success": false
+  },
+  "relabel": {
+   "exact": true,
+   "d_lat_max": 0.002451980719342828,
+   "steps": 200,
+   "success": false
+  },
+  "phidemo": {
+   "exact": true,
+   "d_lat_max": 0.006777048576623201,
+   "steps": 200,
+   "success": false
+  },
+  "r1": {
+   "exact": true,
+   "d_lat_max": 0.002949979156255722,
+   "steps": 153,
+   "success": true
+  }
+ }
+}

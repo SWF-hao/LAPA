@@ -1,0 +1,10 @@
+export ROOT=${LAPA_RELEASED_ROOT:?set LAPA_RELEASED_ROOT}/..
+export AIL=$ROOT/ail
+export PY=${PY:-python}
+export REPO=${HJEPA_OFFICIAL_ROOT:?set HJEPA_OFFICIAL_ROOT}
+export PYTHONPATH="$ROOT/official_versions:$ROOT/pydeps:$REPO:$REPO/h_jepa:$AIL/src"
+export LD_LIBRARY_PATH="${CUSPARSELT_LIB:+$CUSPARSELT_LIB:}${LD_LIBRARY_PATH}"   # set CUSPARSELT_LIB if torch needs it
+export HJEPA_HOME="$ROOT"
+export PYTHONDONTWRITEBYTECODE=1
+export OMP_NUM_THREADS=2
+export MKL_NUM_THREADS=2

@@ -1,0 +1,111 @@
+{
+ "pusht": {
+  "h5": "$LAPA_RELEASED_ROOT/home/pusht_expert_train.h5",
+  "row": 1997067,
+  "ep": 15971,
+  "st": 3,
+  "G": 150,
+  "start_mean": 247.79190582482994,
+  "goal_mean": 249.6699683779762,
+  "shape": [
+   224,
+   224,
+   3
+  ]
+ },
+ "cube": {
+  "h5": "$LAPA_ROOT/data/cube/extracted/cube_single_expert.h5",
+  "row": 1737859,
+  "ep": 8646,
+  "st": 13,
+  "G": 150,
+  "start_mean": 61.184643388605444,
+  "goal_mean": 60.67507706207483,
+  "shape": [
+   224,
+   224,
+   3
+  ]
+ },
+ "tworoom": {
+  "h5": "$LAPA_ROOT/data/tworoom/raw/tworoom.h5",
+  "row": 123386,
+  "ep": 1345,
+  "st": 0,
+  "G": 100,
+  "start_mean": 225.5624003507653,
+  "goal_mean": 225.59444090136054,
+  "shape": [
+   224,
+   224,
+   3
+  ]
+ },
+ "pointmaze": {
+  "h5": "$LAPA_ROOT/data/pointmaze/pointmaze.h5",
+  "row": 987651,
+  "ep": 1971,
+  "st": 180,
+  "G": 150,
+  "start_mean": 114.95607461734694,
+  "goal_mean": 115.13259991496598,
+  "shape": [
+   224,
+   224,
+   3
+  ],
+  "start_xy": [
+   15.763413637240008,
+   11.513366375178062
+  ],
+  "goal_xy": [
+   20.012093167581185,
+   16.361806855363735
+  ]
+ },
+ "scene": {
+  "row": 1344607,
+  "ep": 4467,
+  "st": 40,
+  "G": 150,
+  "start_mean": 86.44987643494898,
+  "goal_mean": 80.91810161564626
+ },
+ "rel_pusht": {
+  "ep": 0,
+  "start": 2,
+  "budget": 90,
+  "frames": 75,
+  "shape": [
+   224,
+   224,
+   3
+  ]
+ },
+ "rel_ant": {
+  "ep": 0,
+  "start": 0,
+  "budget": 350,
+  "frames": 73,
+  "goal_col_equals_last": [
+   false,
+   false
+  ],
+  "shape": [
+   64,
+   64,
+   3
+  ]
+ },
+ "rel_cube": {
+  "ep": 172,
+  "start": 18,
+  "budget": 50,
+  "frames": 20,
+  "shape": [
+   224,
+   224,
+   3
+  ]
+ }
+}

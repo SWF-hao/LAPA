@@ -1,0 +1,61 @@
+{
+ "task": {
+  "domain": "scene",
+  "G": 150,
+  "h": 0,
+  "eval_seed": 111,
+  "index": 0,
+  "row": 1344607
+ },
+ "source": "server C re-run, visualization only",
+ "report": {
+  "flat": {
+   "success": false,
+   "steps": 300,
+   "n_frames": 12,
+   "row": 1344607,
+   "es": 111,
+   "idx": 0
+  },
+  "hier": {
+   "success": false,
+   "steps": 300,
+   "n_frames": 12,
+   "row": 1344607,
+   "es": 111,
+   "idx": 0
+  },
+  "kappa": {
+   "success": false,
+   "steps": 300,
+   "n_frames": 12,
+   "row": 1344607,
+   "es": 111,
+   "idx": 0
+  },
+  "relabel": {
+   "success": false,
+   "steps": 300,
+   "n_frames": 12,
+   "row": 1344607,
+   "es": 111,
+   "idx": 0
+  },
+  "phidemo": {
+   "success": false,
+   "steps": 300,
+   "n_frames": 12,
+   "row": 1344607,
+   "es": 111,
+   "idx": 0
+  },
+  "r1": {
+   "success": true,
+   "steps": 90,
+   "n_frames": 4,
+   "row": 1344607,
+   "es": 111,
+   "idx": 0
+  }
+ }
+}

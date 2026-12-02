@@ -1,0 +1,58 @@
+{
+ "pusht_comp": {
+  "domain": "Push-T",
+  "segment": 1,
+  "p": 76.28001403808594,
+  "e": 13.914027214050293,
+  "m": 102.15174865722656,
+  "direct": false,
+  "full": true,
+  "d_nn": {
+   "z_t": 16.230545043945312,
+   "subgoal": 86.58434295654297,
+   "landing": 7.007866382598877,
+   "predicted": 15.932488441467285
+  },
+  "nn_rows": {
+   "z_t": 2012026,
+   "subgoal": 1282070,
+   "landing": 1407276,
+   "predicted": 340439
+  },
+  "replay": {
+   "d_start": 2.4411865524598397e-05,
+   "d_land_max": 7.77651512180455e-05,
+   "exact_steps": 300
+  },
+  "task_success": false,
+  "n_segments": 12
+ },
+ "cube_dyn": {
+  "domain": "Cube",
+  "segment": 1,
+  "p": 166.4040985107422,
+  "e": 209.94937133789062,
+  "m": 336.98681640625,
+  "direct": false,
+  "full": true,
+  "d_nn": {
+   "z_t": 4.597290515899658,
+   "subgoal": 7.612503528594971,
+   "landing": 5.676604747772217,
+   "predicted": 98.26918029785156
+  },
+  "nn_rows": {
+   "z_t": 1772322,
+   "subgoal": 523459,
+   "landing": 987683,
+   "predicted": 1822507
+  },
+  "replay": {
+   "d_start": 0.00018599937902763486,
+   "d_land_max": 0.0004015683080069721,
+   "exact_steps": 300
+  },
+  "task_success": false,
+  "n_segments": 12
+ }
+}

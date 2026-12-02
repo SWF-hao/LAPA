@@ -1,0 +1,150 @@
+{
+ "round1": {
+  "task": {
+   "domain": "pusht",
+   "G": 150,
+   "h": 0,
+   "eval_seed": 222,
+   "index": 47
+  },
+  "report": {
+   "hier": {
+    "exact": true,
+    "d_lat_max": 0.00011737204476958141,
+    "steps": 300,
+    "success": false,
+    "n_frames": 12,
+    "seg_end_step": [
+     25,
+     50,
+     75,
+     100,
+     125,
+     150,
+     175,
+     200,
+     225,
+     250,
+     275,
+     300
+    ]
+   },
+   "r1": {
+    "exact": true,
+    "d_lat_max": 9.159368346445262e-05,
+    "steps": 98,
+    "success": true,
+    "n_frames": 4,
+    "seg_end_step": [
+     25,
+     50,
+     75,
+     98
+    ]
+   },
+   "flat": {
+    "exact": true,
+    "d_lat_max": 9.159368346445262e-05,
+    "steps": 300,
+    "success": false,
+    "n_frames": 12,
+    "seg_end_step": [
+     25,
+     50,
+     75,
+     100,
+     125,
+     150,
+     175,
+     200,
+     225,
+     250,
+     275,
+     300
+    ]
+   },
+   "kappa": {
+    "exact": true,
+    "d_lat_max": 0.0001358700537821278,
+    "steps": 300,
+    "success": false,
+    "n_frames": 12,
+    "seg_end_step": [
+     25,
+     50,
+     75,
+     100,
+     125,
+     150,
+     175,
+     200,
+     225,
+     250,
+     275,
+     300
+    ]
+   },
+   "relabel": {
+    "exact": true,
+    "d_lat_max": 0.00011737204476958141,
+    "steps": 300,
+    "success": false,
+    "n_frames": 12,
+    "seg_end_step": [
+     25,
+     50,
+     75,
+     100,
+     125,
+     150,
+     175,
+     200,
+     225,
+     250,
+     275,
+     300
+    ]
+   },
+   "phidemo": {
+    "exact": true,
+    "d_lat_max": 9.159368346445262e-05,
+    "steps": 300,
+    "success": false,
+    "n_frames": 12,
+    "seg_end_step": [
+     25,
+     50,
+     75,
+     100,
+     125,
+     150,
+     175,
+     200,
+     225,
+     250,
+     275,
+     300
+    ]
+   },
+   "r2": {
+    "exact": true,
+    "d_lat_max": 0.00010689109330996871,
+    "steps": 250,
+    "success": true,
+    "n_frames": 10,
+    "seg_end_step": [
+     25,
+     50,
+     75,
+     100,
+     125,
+     150,
+     175,
+     200,
+     225,
+     250
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,1015 @@
+===================== pusht
+H1 seeds [0, 1, 2]
+  demo           mean    14.6  per-seed [14.9, 14.4, 14.6]
+  agent          mean    80.7  per-seed [85.3, 79.3, 77.5]
+  stay           mean   122.3  per-seed [131.2, 117.6, 118.2]
+  phix           mean    80.6  per-seed [85.3, 79.2, 77.3]
+  phi            mean    54.5  per-seed [58.9, 52.4, 52.1]
+  ll_demo        mean    13.9  per-seed [13.9, 13.9, 13.9]
+  ll_agent       mean    48.4  per-seed [51.9, 47.3, 45.9]
+  ll_adapt_demo  mean    40.6  per-seed [43.6, 39.6, 38.7]
+  ll_adapt       mean    32.9  per-seed [35.7, 31.1, 31.9]
+  ratio agent/demo (means) 5.5x per-seed [5.7, 5.5, 5.3]; medians 15x per-seed [16, 15, 14]
+  low-level ratio agent/demo 3.5x per-seed [3.7, 3.4, 3.3]
+  success flat         25:84.4 (sd 0.0, seeds 1) | 50:43.2 (sd 0.0, seeds 1) | 100:15.2 (sd 0.0, seeds 1) | 150:9.6 (sd 0.0, seeds 1)
+  success hier         25:79.1 (sd 0.9, seeds 3) | 50:69.2 (sd 2.6, seeds 3) | 100:37.2 (sd 0.7, seeds 3) | 150:24.1 (sd 1.4, seeds 3)
+  success phi_exp      25:80.8 (sd 1.7, seeds 3) | 50:68.5 (sd 2.4, seeds 3) | 100:32.4 (sd 2.1, seeds 3) | 150:21.2 (sd 1.8, seeds 3)
+  success phi_n150     100:42.7 (sd 0.8, seeds 3) | 150:32.1 (sd 2.9, seeds 3)
+  success phi_n300     100:46.1 (sd 2.9, seeds 3) | 150:34.8 (sd 3.2, seeds 3)
+  success phi          25:78.1 (sd 1.5, seeds 3) | 50:70.0 (sd 0.4, seeds 3) | 100:45.5 (sd 2.7, seeds 3) | 150:36.7 (sd 0.5, seeds 3)
+  success phi_single   100:41.9 (sd 3.6, seeds 3) | 150:32.8 (sd 1.7, seeds 3)
+  success phi_nohind   100:40.9 (sd 1.2, seeds 3) | 150:35.2 (sd 6.2, seeds 3)
+  success phi_direct   100:30.8 (sd 2.8, seeds 3) | 150:23.1 (sd 2.6, seeds 3)
+  success kappa        25:82.9 (sd 0.6, seeds 3) | 50:68.0 (sd 1.1, seeds 3) | 100:25.9 (sd 0.8, seeds 3) | 150:15.1 (sd 0.5, seeds 3)
+  success relabel      25:79.5 (sd 2.3, seeds 3) | 50:70.4 (sd 1.1, seeds 3) | 100:36.4 (sd 2.8, seeds 3) | 150:22.9 (sd 4.8, seeds 3)
+  success l1_exp       25:87.1 (sd 0.2, seeds 3) | 50:74.8 (sd 2.8, seeds 3) | 100:41.7 (sd 3.2, seeds 3) | 150:26.8 (sd 4.2, seeds 3)
+  success l1           25:86.0 (sd 1.8, seeds 3) | 50:76.9 (sd 5.4, seeds 3) | 100:42.1 (sd 1.6, seeds 3) | 150:28.1 (sd 2.8, seeds 3)
+  success both         25:84.4 (sd 0.7, seeds 3) | 50:74.0 (sd 0.4, seeds 3) | 100:52.9 (sd 2.2, seeds 3) | 150:42.8 (sd 2.6, seeds 3)
+  success round1       25:84.4 (sd 0.7, seeds 3) | 50:74.0 (sd 0.4, seeds 3) | 100:52.9 (sd 2.2, seeds 3) | 150:42.8 (sd 2.6, seeds 3)
+  success ctrl2x       25:83.2 (sd 3.8, seeds 3) | 50:72.7 (sd 4.0, seeds 3) | 100:53.5 (sd 1.9, seeds 3) | 150:46.1 (sd 2.8, seeds 3)
+  success round2       25:84.4 (sd 1.2, seeds 3) | 50:76.7 (sd 3.7, seeds 3) | 100:54.0 (sd 1.4, seeds 3) | 150:50.0 (sd 2.8, seeds 3)
+  success round3       25:83.5 (sd 1.7, seeds 3) | 50:77.2 (sd 2.2, seeds 3) | 100:54.1 (sd 1.4, seeds 3) | 150:52.9 (sd 6.0, seeds 3)
+  success round4       25:83.2 (sd 1.4, seeds 3) | 50:74.9 (sd 4.2, seeds 3) | 100:58.4 (sd 1.4, seeds 3) | 150:53.5 (sd 3.0, seeds 3)
+  success low_flat     50:37.6 (sd 0.0, seeds 1) | 100:11.6 (sd 0.0, seeds 1) | 150:8.4 (sd 0.0, seeds 1)
+  success low_hier     50:59.6 (sd 3.6, seeds 3) | 100:33.6 (sd 4.8, seeds 3) | 150:19.3 (sd 4.1, seeds 3)
+  success low_phi_low  50:58.5 (sd 2.8, seeds 3) | 100:41.5 (sd 4.6, seeds 3) | 150:32.3 (sd 1.6, seeds 3)
+  success low_phi_full 50:58.7 (sd 1.4, seeds 3) | 100:39.2 (sd 1.1, seeds 3) | 150:34.7 (sd 3.6, seeds 3)
+  success phi_low_full 50:67.2 (sd 0.8, seeds 3) | 100:46.5 (sd 4.3, seeds 3) | 150:37.1 (sd 1.2, seeds 3)
+    round2 vs ctrl2x   G25  +1.2 [-1.6, +4.1] p=0.48 holm=1 tasks=250 | per-seed h0:-2.0 h1:+3.2 h2:+2.4
+    round2 vs ctrl2x   G50  +4.0 [+0.5, +7.6] p=0.035 holm=1 tasks=250 | per-seed h0:+2.0 h1:+6.4 h2:+3.6
+    round2 vs ctrl2x   G100 +0.5 [-3.6, +4.7] p=0.85 holm=1 tasks=250 | per-seed h0:+0.0 h1:+0.8 h2:+0.8
+    round2 vs ctrl2x   G150 +3.9 [-0.5, +8.3] p=0.093 holm=1 tasks=250 | per-seed h0:+9.6 h1:+3.6 h2:-1.6
+      hier vs flat     G25  -5.3 [-9.9, -0.8] p=0.025 holm=1 tasks=250 | per-seed h0:-4.8 h1:-6.4 h2:-4.8
+      hier vs flat     G50  +26.0 [+19.2, +32.7] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:+28.4 h1:+26.4 h2:+23.2
+      hier vs flat     G100 +22.0 [+17.2, +26.9] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:+22.8 h1:+21.6 h2:+21.6
+      hier vs flat     G150 +14.5 [+10.3, +18.8] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:+13.2 h1:+14.4 h2:+16.0
+      both vs hier     G25  +5.3 [+1.2, +9.7] p=0.017 holm=1 tasks=250 | per-seed h0:+4.4 h1:+6.0 h2:+5.6
+      both vs hier     G50  +4.8 [+0.8, +8.9] p=0.025 holm=1 tasks=250 | per-seed h0:+2.4 h1:+4.0 h2:+8.0
+      both vs hier     G100 +15.7 [+11.5, +20.1] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:+12.8 h1:+16.0 h2:+18.4
+      both vs hier     G150 +18.7 [+14.1, +23.3] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:+20.4 h1:+21.2 h2:+14.4
+     kappa vs hier     G25  +3.9 [+1.6, +6.3] p=0.0013 holm=0.12 tasks=250 | per-seed h0:+2.8 h1:+5.6 h2:+3.2
+     kappa vs hier     G50  -1.2 [-4.7, +2.3] p=0.54 holm=1 tasks=250 | per-seed h0:-2.4 h1:-2.0 h2:+0.8
+     kappa vs hier     G100 -11.3 [-15.2, -7.6] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:-11.2 h1:-11.6 h2:-11.2
+     kappa vs hier     G150 -9.1 [-12.5, -5.7] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:-7.2 h1:-9.2 h2:-10.8
+        l1 vs hier     G25  +6.9 [+3.1, +10.9] p=0.00078 holm=0.075 tasks=250 | per-seed h0:+4.8 h1:+7.6 h2:+8.4
+        l1 vs hier     G50  +7.7 [+4.4, +11.2] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:+9.6 h1:+9.2 h2:+4.4
+        l1 vs hier     G100 +4.9 [+1.3, +8.7] p=0.011 holm=0.91 tasks=250 | per-seed h0:+6.0 h1:+4.4 h2:+4.4
+        l1 vs hier     G150 +4.0 [+0.1, +7.9] p=0.045 holm=1 tasks=250 | per-seed h0:+8.0 h1:+4.4 h2:-0.4
+    l1_exp vs hier     G25  +8.0 [+3.5, +12.7] p=0.00093 holm=0.088 tasks=250 | per-seed h0:+7.2 h1:+9.2 h2:+7.6
+    l1_exp vs hier     G50  +5.6 [+2.3, +8.9] p=0.0018 holm=0.16 tasks=250 | per-seed h0:+4.4 h1:+7.2 h2:+5.2
+    l1_exp vs hier     G100 +4.5 [+0.8, +8.3] p=0.02 holm=1 tasks=250 | per-seed h0:+6.8 h1:+5.2 h2:+1.6
+    l1_exp vs hier     G150 +2.7 [-0.7, +6.1] p=0.15 holm=1 tasks=250 | per-seed h0:+8.0 h1:+3.2 h2:-3.2
+       phi vs hier     G25  -0.9 [-3.1, +1.2] p=0.45 holm=1 tasks=250 | per-seed h0:-0.4 h1:-1.6 h2:-0.8
+       phi vs hier     G50  +0.8 [-2.5, +4.3] p=0.7 holm=1 tasks=250 | per-seed h0:-1.2 h1:+0.4 h2:+3.2
+       phi vs hier     G100 +8.3 [+3.9, +12.5] p=0.00024 holm=0.024 tasks=250 | per-seed h0:+6.8 h1:+11.6 h2:+6.4
+       phi vs hier     G150 +12.5 [+8.1, +16.9] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:+13.6 h1:+12.4 h2:+11.6
+  phi_direct vs hier     G100 -6.4 [-10.5, -2.3] p=0.003 holm=0.26 tasks=250 | per-seed h0:-9.2 h1:-7.2 h2:-2.8
+  phi_direct vs hier     G150 -1.1 [-5.1, +2.9] p=0.65 holm=1 tasks=250 | per-seed h0:-0.8 h1:-2.8 h2:+0.4
+   phi_exp vs hier     G25  +1.7 [-0.1, +3.6] p=0.086 holm=1 tasks=250 | per-seed h0:+2.0 h1:+0.8 h2:+2.4
+   phi_exp vs hier     G50  -0.7 [-3.9, +2.5] p=0.75 holm=1 tasks=250 | per-seed h0:-2.8 h1:+1.2 h2:-0.4
+   phi_exp vs hier     G100 -4.8 [-8.4, -1.3] p=0.01 holm=0.82 tasks=250 | per-seed h0:-4.8 h1:-2.8 h2:-6.8
+   phi_exp vs hier     G150 -2.9 [-6.4, +0.4] p=0.11 holm=1 tasks=250 | per-seed h0:+0.0 h1:-2.4 h2:-6.4
+  phi_low_full vs hier     G50  -2.0 [-5.6, +1.7] p=0.32 holm=1 tasks=250 | per-seed h0:-5.2 h1:-1.6 h2:+0.8
+  phi_low_full vs hier     G100 +9.3 [+5.3, +13.3] p=3e-05 holm=0.0031 tasks=250 | per-seed h0:+10.8 h1:+12.4 h2:+4.8
+  phi_low_full vs hier     G150 +12.9 [+8.7, +17.2] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:+13.2 h1:+12.8 h2:+12.8
+  phi_n150 vs hier     G100 +5.5 [+1.7, +9.2] p=0.0064 holm=0.56 tasks=250 | per-seed h0:+5.6 h1:+5.2 h2:+5.6
+  phi_n150 vs hier     G150 +8.0 [+4.1, +11.9] p=8.5e-05 holm=0.0087 tasks=250 | per-seed h0:+11.2 h1:+9.6 h2:+3.2
+  phi_n300 vs hier     G100 +8.9 [+4.9, +12.9] p=4.5e-05 holm=0.0047 tasks=250 | per-seed h0:+4.8 h1:+10.4 h2:+11.6
+  phi_n300 vs hier     G150 +10.7 [+6.7, +14.7] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:+13.2 h1:+7.2 h2:+11.6
+  phi_nohind vs hier     G100 +3.7 [-0.3, +7.9] p=0.086 holm=1 tasks=250 | per-seed h0:+1.6 h1:+5.2 h2:+4.4
+  phi_nohind vs hier     G150 +11.1 [+7.2, +14.9] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:+10.8 h1:+6.0 h2:+16.4
+  phi_single vs hier     G100 +4.7 [+1.1, +8.4] p=0.015 holm=1 tasks=250 | per-seed h0:+0.4 h1:+4.8 h2:+8.8
+  phi_single vs hier     G150 +8.7 [+4.8, +12.7] p=4.5e-05 holm=0.0047 tasks=250 | per-seed h0:+11.2 h1:+9.6 h2:+5.2
+   relabel vs hier     G25  +0.4 [-1.3, +2.1] p=0.77 holm=1 tasks=250 | per-seed h0:+0.8 h1:-1.2 h2:+1.6
+   relabel vs hier     G50  +1.2 [-2.0, +4.5] p=0.52 holm=1 tasks=250 | per-seed h0:-1.6 h1:+2.0 h2:+3.2
+   relabel vs hier     G100 -0.8 [-4.4, +2.9] p=0.72 holm=1 tasks=250 | per-seed h0:-2.8 h1:-2.4 h2:+2.8
+   relabel vs hier     G150 -1.2 [-4.7, +2.3] p=0.55 holm=1 tasks=250 | per-seed h0:+0.4 h1:-6.0 h2:+2.0
+    round1 vs hier     G25  +5.3 [+1.2, +9.6] p=0.016 holm=1 tasks=250 | per-seed h0:+4.4 h1:+6.0 h2:+5.6
+    round1 vs hier     G50  +4.8 [+0.8, +8.8] p=0.025 holm=1 tasks=250 | per-seed h0:+2.4 h1:+4.0 h2:+8.0
+    round1 vs hier     G100 +15.7 [+11.5, +20.1] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:+12.8 h1:+16.0 h2:+18.4
+    round1 vs hier     G150 +18.7 [+14.0, +23.2] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:+20.4 h1:+21.2 h2:+14.4
+    round2 vs hier     G25  +5.3 [+1.6, +9.3] p=0.0085 holm=0.73 tasks=250 | per-seed h0:+6.0 h1:+6.4 h2:+3.6
+    round2 vs hier     G50  +7.5 [+3.3, +11.6] p=0.00066 holm=0.064 tasks=250 | per-seed h0:+7.2 h1:+9.2 h2:+6.0
+    round2 vs hier     G100 +16.8 [+12.4, +21.2] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:+17.6 h1:+16.8 h2:+16.0
+    round2 vs hier     G150 +25.9 [+20.9, +30.8] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:+30.0 h1:+26.0 h2:+21.6
+    round3 vs hier     G25  +4.4 [+0.4, +8.5] p=0.04 holm=1 tasks=250 | per-seed h0:+5.2 h1:+6.0 h2:+2.0
+    round3 vs hier     G50  +8.0 [+4.0, +12.1] p=0.00024 holm=0.024 tasks=250 | per-seed h0:+5.2 h1:+10.0 h2:+8.8
+    round3 vs hier     G100 +16.9 [+12.5, +21.5] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:+17.6 h1:+17.2 h2:+16.0
+    round3 vs hier     G150 +28.8 [+24.0, +33.6] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:+36.0 h1:+22.8 h2:+27.6
+    round4 vs hier     G25  +4.1 [-0.1, +8.4] p=0.068 holm=1 tasks=250 | per-seed h0:+2.8 h1:+6.8 h2:+2.8
+    round4 vs hier     G50  +5.7 [+1.6, +10.0] p=0.009 holm=0.76 tasks=250 | per-seed h0:+7.2 h1:+6.0 h2:+4.0
+    round4 vs hier     G100 +21.2 [+16.8, +25.7] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:+20.8 h1:+22.8 h2:+20.0
+    round4 vs hier     G150 +29.3 [+24.8, +33.9] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:+27.2 h1:+30.8 h2:+30.0
+       phi vs kappa    G25  -4.8 [-7.6, -2.3] p=0.00066 holm=0.064 tasks=250 | per-seed h0:-3.2 h1:-7.2 h2:-4.0
+       phi vs kappa    G50  +2.0 [-1.7, +5.9] p=0.34 holm=1 tasks=250 | per-seed h0:+1.2 h1:+2.4 h2:+2.4
+       phi vs kappa    G100 +19.6 [+15.3, +23.7] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:+18.0 h1:+23.2 h2:+17.6
+       phi vs kappa    G150 +21.6 [+17.1, +26.3] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:+20.8 h1:+21.6 h2:+22.4
+    round1 vs kappa    G25  +1.5 [-2.8, +5.9] p=0.54 holm=1 tasks=250 | per-seed h0:+1.6 h1:+0.4 h2:+2.4
+    round1 vs kappa    G50  +6.0 [+1.9, +10.0] p=0.0053 holm=0.47 tasks=250 | per-seed h0:+4.8 h1:+6.0 h2:+7.2
+    round1 vs kappa    G100 +27.1 [+22.5, +31.6] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:+24.0 h1:+27.6 h2:+29.6
+    round1 vs kappa    G150 +27.7 [+23.1, +32.5] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:+27.6 h1:+30.4 h2:+25.2
+      both vs l1       G25  -1.6 [-3.7, +0.4] p=0.17 holm=1 tasks=250 | per-seed h0:-0.4 h1:-1.6 h2:-2.8
+      both vs l1       G50  -2.9 [-6.3, +0.5] p=0.1 holm=1 tasks=250 | per-seed h0:-7.2 h1:-5.2 h2:+3.6
+      both vs l1       G100 +10.8 [+6.7, +15.1] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:+6.8 h1:+11.6 h2:+14.0
+      both vs l1       G150 +14.7 [+10.3, +19.1] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:+12.4 h1:+16.8 h2:+14.8
+        l1 vs l1_exp   G25  -1.1 [-4.4, +2.3] p=0.58 holm=1 tasks=250 | per-seed h0:-2.4 h1:-1.6 h2:+0.8
+        l1 vs l1_exp   G50  +2.1 [-0.5, +4.9] p=0.15 holm=1 tasks=250 | per-seed h0:+5.2 h1:+2.0 h2:-0.8
+        l1 vs l1_exp   G100 +0.4 [-3.2, +4.0] p=0.88 holm=1 tasks=250 | per-seed h0:-0.8 h1:-0.8 h2:+2.8
+        l1 vs l1_exp   G150 +1.3 [-2.3, +5.1] p=0.53 holm=1 tasks=250 | per-seed h0:+0.0 h1:+1.2 h2:+2.8
+  low_hier vs low_flat G50  +22.0 [+16.0, +28.0] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:+26.0 h1:+20.8 h2:+19.2
+  low_hier vs low_flat G100 +22.0 [+17.2, +26.7] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:+27.6 h1:+19.2 h2:+19.2
+  low_hier vs low_flat G150 +10.9 [+7.1, +14.7] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:+15.6 h1:+8.0 h2:+9.2
+      hier vs low_hier G50  +9.6 [+5.5, +13.7] p=2e-05 holm=0.0021 tasks=250 | per-seed h0:+8.0 h1:+11.2 h2:+9.6
+      hier vs low_hier G100 +3.6 [-0.1, +7.3] p=0.07 holm=1 tasks=250 | per-seed h0:-1.2 h1:+6.0 h2:+6.0
+      hier vs low_hier G150 +4.8 [+1.2, +8.5] p=0.014 holm=1 tasks=250 | per-seed h0:-1.2 h1:+7.6 h2:+8.0
+  low_phi_full vs low_hier G50  -0.9 [-4.7, +2.8] p=0.67 holm=1 tasks=250 | per-seed h0:-4.8 h1:+1.6 h2:+0.4
+  low_phi_full vs low_hier G100 +5.6 [+1.6, +9.6] p=0.0084 holm=0.73 tasks=250 | per-seed h0:-1.2 h1:+9.2 h2:+8.8
+  low_phi_full vs low_hier G150 +15.3 [+11.2, +19.5] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:+7.2 h1:+18.0 h2:+20.8
+  low_phi_low vs low_hier G50  -1.1 [-5.1, +2.9] p=0.65 holm=1 tasks=250 | per-seed h0:-2.4 h1:-2.8 h2:+2.0
+  low_phi_low vs low_hier G100 +7.9 [+3.9, +11.7] p=0.00012 holm=0.012 tasks=250 | per-seed h0:-2.4 h1:+10.8 h2:+15.2
+  low_phi_low vs low_hier G150 +12.9 [+9.1, +16.8] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:+10.0 h1:+14.4 h2:+14.4
+  low_phi_low vs low_phi_full G50  -0.1 [-3.6, +3.3] p=1 holm=1 tasks=250 | per-seed h0:+2.4 h1:-4.4 h2:+1.6
+  low_phi_low vs low_phi_full G100 +2.3 [-1.7, +6.3] p=0.29 holm=1 tasks=250 | per-seed h0:-1.2 h1:+1.6 h2:+6.4
+  low_phi_low vs low_phi_full G150 -2.4 [-6.0, +1.3] p=0.23 holm=1 tasks=250 | per-seed h0:+2.8 h1:-3.6 h2:-6.4
+      both vs phi      G25  +6.3 [+2.5, +10.3] p=0.0019 holm=0.18 tasks=250 | per-seed h0:+4.8 h1:+7.6 h2:+6.4
+      both vs phi      G50  +4.0 [+0.3, +7.9] p=0.047 holm=1 tasks=250 | per-seed h0:+3.6 h1:+3.6 h2:+4.8
+      both vs phi      G100 +7.5 [+3.7, +11.3] p=0.00021 holm=0.021 tasks=250 | per-seed h0:+6.0 h1:+4.4 h2:+12.0
+      both vs phi      G150 +6.1 [+1.7, +10.5] p=0.0091 holm=0.76 tasks=250 | per-seed h0:+6.8 h1:+8.8 h2:+2.8
+  phi_direct vs phi      G100 -14.7 [-18.8, -10.5] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:-16.0 h1:-18.8 h2:-9.2
+  phi_direct vs phi      G150 -13.6 [-17.7, -9.5] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:-14.4 h1:-15.2 h2:-11.2
+  phi_nohind vs phi      G100 -4.5 [-8.3, -0.8] p=0.024 holm=1 tasks=250 | per-seed h0:-5.2 h1:-6.4 h2:-2.0
+  phi_nohind vs phi      G150 -1.5 [-6.1, +3.2] p=0.57 holm=1 tasks=250 | per-seed h0:-2.8 h1:-6.4 h2:+4.8
+  phi_single vs phi      G100 -3.6 [-7.5, +0.1] p=0.071 holm=1 tasks=250 | per-seed h0:-6.4 h1:-6.8 h2:+2.4
+  phi_single vs phi      G150 -3.9 [-8.1, +0.4] p=0.09 holm=1 tasks=250 | per-seed h0:-2.4 h1:-2.8 h2:-6.4
+       phi vs phi_exp  G25  -2.7 [-4.8, -0.7] p=0.018 holm=1 tasks=250 | per-seed h0:-2.4 h1:-2.4 h2:-3.2
+       phi vs phi_exp  G50  +1.5 [-2.3, +5.1] p=0.47 holm=1 tasks=250 | per-seed h0:+1.6 h1:-0.8 h2:+3.6
+       phi vs phi_exp  G100 +13.1 [+9.1, +17.2] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:+11.6 h1:+14.4 h2:+13.2
+       phi vs phi_exp  G150 +15.5 [+11.1, +19.9] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:+13.6 h1:+14.8 h2:+18.0
+       phi vs phi_low_full G50  +2.8 [-0.5, +6.1] p=0.12 holm=1 tasks=250 | per-seed h0:+4.0 h1:+2.0 h2:+2.4
+       phi vs phi_low_full G100 -1.1 [-5.1, +2.9] p=0.64 holm=1 tasks=250 | per-seed h0:-4.0 h1:-0.8 h2:+1.6
+       phi vs phi_low_full G150 -0.4 [-4.8, +4.0] p=0.9 holm=1 tasks=250 | per-seed h0:+0.4 h1:-0.4 h2:-1.2
+       phi vs phi_n150 G100 +2.8 [-1.3, +6.9] p=0.2 holm=1 tasks=250 | per-seed h0:+1.2 h1:+6.4 h2:+0.8
+       phi vs phi_n150 G150 +4.5 [+0.0, +9.1] p=0.059 holm=1 tasks=250 | per-seed h0:+2.4 h1:+2.8 h2:+8.4
+       phi vs phi_n300 G100 -0.7 [-4.5, +3.2] p=0.79 holm=1 tasks=250 | per-seed h0:+2.0 h1:+1.2 h2:-5.2
+       phi vs phi_n300 G150 +1.9 [-2.4, +6.1] p=0.42 holm=1 tasks=250 | per-seed h0:+0.4 h1:+5.2 h2:+0.0
+       phi vs relabel  G25  -1.3 [-3.5, +0.7] p=0.25 holm=1 tasks=250 | per-seed h0:-1.2 h1:-0.4 h2:-2.4
+       phi vs relabel  G50  -0.4 [-4.0, +3.2] p=0.88 holm=1 tasks=250 | per-seed h0:+0.4 h1:-1.6 h2:+0.0
+       phi vs relabel  G100 +9.1 [+5.1, +13.1] p=1.5e-05 holm=0.0016 tasks=250 | per-seed h0:+9.6 h1:+14.0 h2:+3.6
+       phi vs relabel  G150 +13.7 [+9.2, +18.1] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:+13.2 h1:+18.4 h2:+9.6
+    round1 vs relabel  G25  +4.9 [+0.9, +9.1] p=0.021 holm=1 tasks=250 | per-seed h0:+3.6 h1:+7.2 h2:+4.0
+    round1 vs relabel  G50  +3.6 [-0.4, +7.6] p=0.087 holm=1 tasks=250 | per-seed h0:+4.0 h1:+2.0 h2:+4.8
+    round1 vs relabel  G100 +16.5 [+12.1, +20.9] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:+15.6 h1:+18.4 h2:+15.6
+    round1 vs relabel  G150 +19.9 [+15.3, +24.4] p=5e-06 holm=0.00072 tasks=250 | per-seed h0:+20.0 h1:+27.2 h2:+12.4
+    ctrl2x vs round1   G25  -1.2 [-4.0, +1.5] p=0.45 holm=1 tasks=250 | per-seed h0:+3.6 h1:-2.8 h2:-4.4
+    ctrl2x vs round1   G50  -1.3 [-4.7, +2.0] p=0.49 holm=1 tasks=250 | per-seed h0:+2.8 h1:-1.2 h2:-5.6
+    ctrl2x vs round1   G100 +0.5 [-3.6, +4.8] p=0.85 holm=1 tasks=250 | per-seed h0:+4.8 h1:+0.0 h2:-3.2
+    ctrl2x vs round1   G150 +3.3 [-0.8, +7.3] p=0.13 holm=1 tasks=250 | per-seed h0:+0.0 h1:+1.2 h2:+8.8
+    round2 vs round1   G25  +0.0 [-2.8, +2.7] p=1 holm=1 tasks=250 | per-seed h0:+1.6 h1:+0.4 h2:-2.0
+    round2 vs round1   G50  +2.7 [-0.8, +6.1] p=0.15 holm=1 tasks=250 | per-seed h0:+4.8 h1:+5.2 h2:-2.0
+    round2 vs round1   G100 +1.1 [-2.8, +5.1] p=0.65 holm=1 tasks=250 | per-seed h0:+4.8 h1:+0.8 h2:-2.4
+    round2 vs round1   G150 +7.2 [+2.7, +11.6] p=0.0024 holm=0.21 tasks=250 | per-seed h0:+9.6 h1:+4.8 h2:+7.2
+    round3 vs round2   G25  -0.9 [-3.5, +1.6] p=0.55 holm=1 tasks=250 | per-seed h0:-0.8 h1:-0.4 h2:-1.6
+    round3 vs round2   G50  +0.5 [-2.8, +3.7] p=0.81 holm=1 tasks=250 | per-seed h0:-2.0 h1:+0.8 h2:+2.8
+    round3 vs round2   G100 +0.1 [-3.7, +4.0] p=1 holm=1 tasks=250 | per-seed h0:+0.0 h1:+0.4 h2:+0.0
+    round3 vs round2   G150 +2.9 [-1.3, +7.1] p=0.19 holm=1 tasks=250 | per-seed h0:+6.0 h1:-3.2 h2:+6.0
+    round4 vs round2   G25  -1.2 [-3.9, +1.5] p=0.44 holm=1 tasks=250 | per-seed h0:-3.2 h1:+0.4 h2:-0.8
+    round4 vs round2   G50  -1.7 [-4.8, +1.3] p=0.3 holm=1 tasks=250 | per-seed h0:+0.0 h1:-3.2 h2:-2.0
+    round4 vs round2   G100 +4.4 [+0.4, +8.4] p=0.04 holm=1 tasks=250 | per-seed h0:+3.2 h1:+6.0 h2:+4.0
+    round4 vs round2   G150 +3.5 [-1.2, +8.1] p=0.17 holm=1 tasks=250 | per-seed h0:-2.8 h1:+4.8 h2:+8.4
+    round4 vs round3   G25  -0.3 [-2.7, +2.3] p=0.91 holm=1 tasks=250 | per-seed h0:-2.4 h1:+0.8 h2:+0.8
+    round4 vs round3   G50  -2.3 [-5.5, +0.9] p=0.19 holm=1 tasks=250 | per-seed h0:+2.0 h1:-4.0 h2:-4.8
+    round4 vs round3   G100 +4.3 [+0.4, +8.1] p=0.039 holm=1 tasks=250 | per-seed h0:+3.2 h1:+5.6 h2:+4.0
+    round4 vs round3   G150 +0.5 [-3.7, +4.9] p=0.86 holm=1 tasks=250 | per-seed h0:-8.8 h1:+8.0 h2:+2.4
+  pooled-over-G both_vs_hier           tasks=1000 +11.1 [+9.0, +13.3] p=5e-06
+  pooled-over-G both_vs_l1             tasks=1000  +5.2 [+3.4, +7.2] p=5e-06
+  pooled-over-G both_vs_phi            tasks=1000  +6.0 [+4.0, +7.9] p=5e-06
+  pooled-over-G ctrl2x_vs_round1       tasks=1000  +0.3 [-1.5, +2.2] p=0.75
+  pooled-over-G hier_vs_flat           tasks=1000 +14.3 [+11.6, +17.0] p=5e-06
+  pooled-over-G hier_vs_low_hier       tasks= 750  +6.0 [+3.8, +8.3] p=5e-06
+  pooled-over-G kappa_vs_hier          tasks=1000  -4.4 [-6.1, -2.7] p=5e-06
+  pooled-over-G l1_exp_vs_hier         tasks=1000  +5.2 [+3.3, +7.1] p=5e-06
+  pooled-over-G l1_vs_hier             tasks=1000  +5.9 [+4.0, +7.8] p=5e-06
+  pooled-over-G l1_vs_l1_exp           tasks=1000  +0.7 [-1.0, +2.4] p=0.44
+  pooled-over-G low_hier_vs_low_flat   tasks= 750 +18.3 [+15.4, +21.2] p=5e-06
+  pooled-over-G low_phi_full_vs_low_hier tasks= 750  +6.7 [+4.4, +9.0] p=5e-06
+  pooled-over-G low_phi_low_vs_low_hier tasks= 750  +6.6 [+4.3, +8.8] p=5e-06
+  pooled-over-G low_phi_low_vs_low_phi_full tasks= 750  -0.1 [-2.2, +2.1] p=0.97
+  pooled-over-G phi_direct_vs_hier     tasks= 500  -3.7 [-6.5, -0.9] p=0.012
+  pooled-over-G phi_direct_vs_phi      tasks= 500 -14.1 [-17.1, -11.2] p=5e-06
+  pooled-over-G phi_exp_vs_hier        tasks=1000  -1.7 [-3.2, -0.1] p=0.038
+  pooled-over-G phi_low_full_vs_hier   tasks= 750  +6.8 [+4.4, +9.1] p=5e-06
+  pooled-over-G phi_n150_vs_hier       tasks= 500  +6.7 [+4.1, +9.5] p=5e-06
+  pooled-over-G phi_n300_vs_hier       tasks= 500  +9.8 [+7.0, +12.7] p=5e-06
+  pooled-over-G phi_nohind_vs_hier     tasks= 500  +7.4 [+4.5, +10.2] p=5e-06
+  pooled-over-G phi_nohind_vs_phi      tasks= 500  -3.0 [-6.0, +0.0] p=0.055
+  pooled-over-G phi_single_vs_hier     tasks= 500  +6.7 [+4.0, +9.4] p=5e-06
+  pooled-over-G phi_single_vs_phi      tasks= 500  -3.7 [-6.6, -0.9] p=0.012
+  pooled-over-G phi_vs_hier            tasks=1000  +5.2 [+3.3, +7.0] p=5e-06
+  pooled-over-G phi_vs_kappa           tasks=1000  +9.6 [+7.5, +11.7] p=5e-06
+  pooled-over-G phi_vs_phi_exp         tasks=1000  +6.8 [+4.9, +8.7] p=5e-06
+  pooled-over-G phi_vs_phi_low_full    tasks= 750  +0.4 [-1.8, +2.7] p=0.73
+  pooled-over-G phi_vs_phi_n150        tasks= 500  +3.7 [+0.6, +6.7] p=0.021
+  pooled-over-G phi_vs_phi_n300        tasks= 500  +0.6 [-2.3, +3.5] p=0.72
+  pooled-over-G phi_vs_relabel         tasks=1000  +5.3 [+3.4, +7.2] p=5e-06
+  pooled-over-G relabel_vs_hier        tasks=1000  -0.1 [-1.7, +1.5] p=0.93
+  pooled-over-G round1_vs_hier         tasks=1000 +11.1 [+9.0, +13.3] p=5e-06
+  pooled-over-G round1_vs_kappa        tasks=1000 +15.6 [+13.2, +17.9] p=5e-06
+  pooled-over-G round1_vs_relabel      tasks=1000 +11.2 [+9.1, +13.4] p=5e-06
+  pooled-over-G round2_vs_ctrl2x       tasks=1000  +2.4 [+0.5, +4.3] p=0.014
+  pooled-over-G round2_vs_hier         tasks=1000 +13.9 [+11.6, +16.1] p=5e-06
+  pooled-over-G round2_vs_round1       tasks=1000  +2.7 [+0.8, +4.6] p=0.0048
+  pooled-over-G round3_vs_hier         tasks=1000 +14.5 [+12.3, +16.8] p=5e-06
+  pooled-over-G round3_vs_round2       tasks=1000  +0.7 [-1.1, +2.4] p=0.48
+  pooled-over-G round4_vs_hier         tasks=1000 +15.1 [+12.8, +17.4] p=5e-06
+  pooled-over-G round4_vs_round2       tasks=1000  +1.2 [-0.6, +3.1] p=0.21
+  pooled-over-G round4_vs_round3       tasks=1000  +0.6 [-1.2, +2.4] p=0.55
+  route route_r0_h0      competence 37.7% high=True low=True
+  route route_r1_h0      competence 38.7% high=True low=True
+  route route_tau50_h0   competence 44.5% high=True low=True
+  route route_tau100_h0  competence 31.2% high=True low=True
+  route route_r0_h1      competence 36.6% high=True low=True
+  route route_r1_h1      competence 40.9% high=True low=True
+  route route_tau50_h1   competence 45.7% high=True low=True
+  route route_tau100_h1  competence 29.6% high=True low=True
+  route route_r0_h2      competence 37.2% high=True low=True
+  route route_r1_h2      competence 37.8% high=True low=True
+  route route_tau50_h2   competence 43.7% high=True low=True
+  route route_tau100_h2  competence 27.4% high=True low=True
+  competence share of failures: min 27.4% max 45.7%
+  seg hier     G50  seeds 3 planned_miss   10.7 model_err   19.6 miss   34.3 sub_step  175.3 progress  44.2
+  seg hier     G100 seeds 3 planned_miss   31.0 model_err   29.4 miss   71.1 sub_step  121.2 progress   6.4
+  seg hier     G150 seeds 3 planned_miss   32.3 model_err   28.8 miss   72.1 sub_step   98.2 progress   1.2
+  seg phi_exp  G50  seeds 3 planned_miss   11.7 model_err   21.2 miss   38.0 sub_step  187.1 progress  43.0
+  seg phi_exp  G100 seeds 3 planned_miss   31.5 model_err   28.6 miss   72.7 sub_step  115.4 progress   4.9
+  seg phi_exp  G150 seeds 3 planned_miss   32.8 model_err   26.2 miss   71.3 sub_step   93.3 progress   0.9
+  seg phi      G50  seeds 3 planned_miss   11.7 model_err   18.0 miss   32.3 sub_step  181.4 progress  45.3
+  seg phi      G100 seeds 3 planned_miss   23.0 model_err   35.0 miss   62.7 sub_step  168.9 progress  10.4
+  seg phi      G150 seeds 3 planned_miss   24.5 model_err   32.7 miss   63.2 sub_step  143.0 progress   4.3
+  seg l1       G50  seeds 3 planned_miss    9.4 model_err   11.8 miss   24.9 sub_step  189.2 progress  58.7
+  seg l1       G100 seeds 3 planned_miss   35.4 model_err   18.8 miss   66.5 sub_step  124.1 progress   7.4
+  seg l1       G150 seeds 3 planned_miss   40.7 model_err   15.7 miss   69.1 sub_step   99.8 progress   3.4
+  seg both     G50  seeds 3 planned_miss   11.4 model_err   13.1 miss   27.2 sub_step  190.4 progress  56.8
+  seg both     G100 seeds 3 planned_miss   24.9 model_err   22.9 miss   57.4 sub_step  171.5 progress  13.2
+  seg both     G150 seeds 3 planned_miss   27.5 model_err   22.0 miss   59.2 sub_step  143.8 progress   6.5
+  seg ours1    G50  seeds 3 planned_miss   11.3 model_err   11.8 miss   26.7 sub_step  184.9 progress  54.6
+  seg ours1    G100 seeds 3 planned_miss   24.7 model_err   19.7 miss   54.7 sub_step  176.9 progress  13.1
+  seg ours1    G150 seeds 3 planned_miss   24.9 model_err   18.5 miss   53.1 sub_step  152.3 progress   8.0
+  attr hier     G100 reached  52.9% competence  17.1% dynamics  30.0% (of failures: competence 36.3%)
+  attr hier     G150 reached  52.2% competence  18.6% dynamics  29.2% (of failures: competence 38.9%)
+  attr phi_exp  G100 reached  52.1% competence  18.2% dynamics  29.7% (of failures: competence 38.1%)
+  attr phi_exp  G150 reached  52.7% competence  20.5% dynamics  26.9% (of failures: competence 43.3%)
+  attr phi      G100 reached  56.8% competence   9.1% dynamics  34.1% (of failures: competence 21.1%)
+  attr phi      G150 reached  56.7% competence  10.6% dynamics  32.6% (of failures: competence 24.6%)
+  attr l1       G100 reached  56.0% competence  24.5% dynamics  19.5% (of failures: competence 55.7%)
+  attr l1       G150 reached  55.0% competence  28.6% dynamics  16.4% (of failures: competence 63.5%)
+  attr both     G100 reached  59.6% competence  15.0% dynamics  25.4% (of failures: competence 37.0%)
+  attr both     G150 reached  58.9% competence  17.4% dynamics  23.7% (of failures: competence 42.4%)
+  attr ours1    G100 reached  60.6% competence  17.0% dynamics  22.3% (of failures: competence 43.3%)
+  attr ours1    G150 reached  63.1% competence  17.0% dynamics  19.9% (of failures: competence 46.1%)
+  dagger pi0: M0: agent 26.7 expert 5.8 (n=3)  M1: agent 13.5 expert 3.3 (n=3)  M2: agent 12.5 expert 3.3 (n=3)
+  dagger pi1: M0: agent 24.5 expert 5.8 (n=3)  M1: agent 19.5 expert 3.3 (n=3)  M2: agent 16.2 expert 3.3 (n=3)
+  dagger pi2: M0: agent 23.2 expert 5.8 (n=3)  M1: agent 18.0 expert 3.3 (n=3)  M2: agent 17.0 expert 3.3 (n=3)
+  landing prediction error (mean over 3 seeds): subgoal 80.7  low_level_model 49.4  phi 54.5
+===================== cube
+H1 seeds [0, 1, 2]
+  demo           mean     9.3  per-seed [9.2, 9.3, 9.3]
+  agent          mean   254.8  per-seed [253.4, 253.6, 257.3]
+  stay           mean   100.5  per-seed [102.8, 94.6, 104.2]
+  phix           mean   254.8  per-seed [253.3, 253.6, 257.4]
+  phi            mean    92.0  per-seed [94.1, 88.9, 92.8]
+  ll_demo        mean     8.3  per-seed [8.3, 8.3, 8.3]
+  ll_agent       mean   242.2  per-seed [242.2, 241.8, 242.8]
+  ll_adapt_demo  mean   238.5  per-seed [238.1, 238.0, 239.4]
+  ll_adapt       mean    73.6  per-seed [76.3, 71.1, 73.3]
+  ratio agent/demo (means) 27.5x per-seed [27.5, 27.3, 27.8]; medians 106x per-seed [104, 107, 107]
+  low-level ratio agent/demo 29.3x per-seed [29.3, 29.3, 29.4]
+  success flat         25:45.2 (sd 0.0, seeds 1) | 50:39.6 (sd 0.0, seeds 1) | 100:36.4 (sd 0.0, seeds 1) | 150:15.6 (sd 0.0, seeds 1)
+  success hier         25:46.8 (sd 0.7, seeds 3) | 50:42.4 (sd 1.1, seeds 3) | 100:31.3 (sd 0.6, seeds 3) | 150:18.9 (sd 1.6, seeds 3)
+  success phi_exp      25:46.4 (sd 1.8, seeds 3) | 50:42.8 (sd 1.7, seeds 3) | 100:31.5 (sd 0.6, seeds 3) | 150:20.8 (sd 0.8, seeds 3)
+  success phi          25:45.5 (sd 1.3, seeds 3) | 50:40.5 (sd 1.5, seeds 3) | 100:30.0 (sd 1.4, seeds 3) | 150:19.5 (sd 1.0, seeds 3)
+  success kappa        25:46.9 (sd 0.2, seeds 3) | 50:39.7 (sd 0.5, seeds 3) | 100:33.1 (sd 0.8, seeds 3) | 150:17.7 (sd 0.6, seeds 3)
+  success relabel      25:46.8 (sd 0.8, seeds 3) | 50:39.7 (sd 0.5, seeds 3) | 100:32.5 (sd 0.5, seeds 3) | 150:19.7 (sd 1.8, seeds 3)
+  success l1           25:51.5 (sd 1.2, seeds 3) | 50:43.5 (sd 3.0, seeds 3) | 100:35.7 (sd 3.0, seeds 3) | 150:23.6 (sd 1.1, seeds 3)
+  success flat_l1_exp  25:49.2 (sd 0.0, seeds 1) | 50:42.4 (sd 0.0, seeds 1) | 100:35.2 (sd 0.0, seeds 1) | 150:16.0 (sd 0.0, seeds 1)
+  success flat_l1      25:54.8 (sd 1.4, seeds 3) | 50:42.0 (sd 0.7, seeds 3) | 100:38.3 (sd 1.7, seeds 3) | 150:15.3 (sd 1.0, seeds 3)
+  success both         25:50.7 (sd 1.5, seeds 3) | 50:41.3 (sd 0.8, seeds 3) | 100:33.6 (sd 2.9, seeds 3) | 150:22.3 (sd 3.6, seeds 3)
+  success round1       25:51.5 (sd 1.2, seeds 3) | 50:43.5 (sd 3.0, seeds 3) | 100:35.7 (sd 3.0, seeds 3) | 150:23.6 (sd 1.1, seeds 3)
+  success ctrl2x       25:53.5 (sd 1.2, seeds 3) | 50:44.5 (sd 1.4, seeds 3) | 100:35.7 (sd 0.5, seeds 3) | 150:23.9 (sd 0.5, seeds 3)
+  success round2       25:57.2 (sd 2.9, seeds 3) | 50:44.5 (sd 3.8, seeds 3) | 100:37.9 (sd 0.8, seeds 3) | 150:25.5 (sd 1.5, seeds 3)
+  success round3       25:51.9 (sd 2.4, seeds 3) | 50:44.4 (sd 3.1, seeds 3) | 100:37.1 (sd 1.5, seeds 3) | 150:23.7 (sd 2.0, seeds 3)
+  success round4       25:53.3 (sd 0.8, seeds 3) | 50:43.6 (sd 2.4, seeds 3) | 100:37.3 (sd 3.4, seeds 3) | 150:24.3 (sd 1.5, seeds 3)
+  success l1_round3    25:54.9 (sd 2.8, seeds 3) | 50:45.5 (sd 1.9, seeds 3) | 100:37.1 (sd 1.6, seeds 3) | 150:25.5 (sd 1.3, seeds 3)
+  success l1_round4    25:57.5 (sd 2.5, seeds 3) | 50:47.2 (sd 1.8, seeds 3) | 100:38.5 (sd 1.6, seeds 3) | 150:27.3 (sd 1.8, seeds 3)
+  success phi_round3   25:49.6 (sd 2.5, seeds 3) | 50:43.6 (sd 2.1, seeds 3) | 100:36.5 (sd 0.2, seeds 3) | 150:23.3 (sd 0.9, seeds 3)
+  success phi_round4   25:52.7 (sd 2.2, seeds 3) | 50:43.9 (sd 1.0, seeds 3) | 100:36.0 (sd 2.1, seeds 3) | 150:23.6 (sd 2.1, seeds 3)
+    round2 vs ctrl2x   G25  +3.7 [+0.3, +7.2] p=0.04 holm=1 tasks=250 | per-seed h0:+4.8 h1:+0.8 h2:+5.6
+    round2 vs ctrl2x   G50  -0.0 [-3.1, +3.1] p=1 holm=1 tasks=250 | per-seed h0:+2.0 h1:-5.6 h2:+3.6
+    round2 vs ctrl2x   G100 +2.1 [-0.9, +5.2] p=0.2 holm=1 tasks=250 | per-seed h0:+2.0 h1:+1.6 h2:+2.8
+    round2 vs ctrl2x   G150 +1.6 [-1.5, +4.7] p=0.35 holm=1 tasks=250 | per-seed h0:+0.4 h1:+3.6 h2:+0.8
+   flat_l1 vs flat     G25  +9.6 [+4.3, +14.9] p=0.00052 holm=0.064 tasks=250 | per-seed h0:+10.8 h1:+10.0 h2:+8.0
+   flat_l1 vs flat     G50  +2.4 [-1.7, +6.5] p=0.29 holm=1 tasks=250 | per-seed h0:+1.6 h1:+2.8 h2:+2.8
+   flat_l1 vs flat     G100 +1.9 [-2.1, +5.7] p=0.39 holm=1 tasks=250 | per-seed h0:+0.0 h1:+2.4 h2:+3.2
+   flat_l1 vs flat     G150 -0.3 [-4.3, +3.6] p=0.95 holm=1 tasks=250 | per-seed h0:-1.2 h1:-0.4 h2:+0.8
+  flat_l1_exp vs flat     G25  +4.0 [-1.2, +9.2] p=0.17 holm=1 tasks=250 | per-seed h0:+4.0
+  flat_l1_exp vs flat     G50  +2.8 [-1.6, +7.2] p=0.28 holm=1 tasks=250 | per-seed h0:+2.8
+  flat_l1_exp vs flat     G100 -1.2 [-6.0, +3.6] p=0.74 holm=1 tasks=250 | per-seed h0:-1.2
+  flat_l1_exp vs flat     G150 +0.4 [-2.4, +3.6] p=1 holm=1 tasks=250 | per-seed h0:+0.4
+      hier vs flat     G25  +1.6 [-4.0, +7.2] p=0.61 holm=1 tasks=250 | per-seed h0:+2.0 h1:+2.0 h2:+0.8
+      hier vs flat     G50  +2.8 [-1.9, +7.6] p=0.27 holm=1 tasks=250 | per-seed h0:+3.2 h1:+3.6 h2:+1.6
+      hier vs flat     G100 -5.1 [-9.3, -0.9] p=0.023 holm=1 tasks=250 | per-seed h0:-5.6 h1:-5.2 h2:-4.4
+      hier vs flat     G150 +3.3 [-0.4, +6.9] p=0.087 holm=1 tasks=250 | per-seed h0:+3.6 h1:+1.6 h2:+4.8
+   flat_l1 vs flat_l1_exp G25  +5.6 [+0.9, +10.3] p=0.022 holm=1 tasks=250 | per-seed h0:+6.8 h1:+6.0 h2:+4.0
+   flat_l1 vs flat_l1_exp G50  -0.4 [-3.7, +3.1] p=0.88 holm=1 tasks=250 | per-seed h0:-1.2 h1:+0.0 h2:+0.0
+   flat_l1 vs flat_l1_exp G100 +3.1 [-1.3, +7.5] p=0.2 holm=1 tasks=250 | per-seed h0:+1.2 h1:+3.6 h2:+4.4
+   flat_l1 vs flat_l1_exp G150 -0.7 [-4.9, +3.5] p=0.81 holm=1 tasks=250 | per-seed h0:-1.6 h1:-0.8 h2:+0.4
+      both vs hier     G25  +3.9 [-1.1, +8.8] p=0.14 holm=1 tasks=250 | per-seed h0:+2.8 h1:+5.2 h2:+3.6
+      both vs hier     G50  -1.1 [-4.4, +2.5] p=0.6 holm=1 tasks=250 | per-seed h0:-1.2 h1:-2.8 h2:+0.8
+      both vs hier     G100 +2.3 [-1.1, +5.6] p=0.21 holm=1 tasks=250 | per-seed h0:+2.0 h1:+0.0 h2:+4.8
+      both vs hier     G150 +3.3 [-0.1, +6.8] p=0.073 holm=1 tasks=250 | per-seed h0:+6.8 h1:+4.8 h2:-1.6
+     kappa vs hier     G25  +0.1 [-1.5, +1.9] p=1 holm=1 tasks=250 | per-seed h0:-0.4 h1:-0.4 h2:+1.2
+     kappa vs hier     G50  -2.7 [-4.7, -0.7] p=0.014 holm=1 tasks=250 | per-seed h0:-2.8 h1:-4.0 h2:-1.2
+     kappa vs hier     G100 +1.7 [-0.5, +4.3] p=0.2 holm=1 tasks=250 | per-seed h0:+3.2 h1:+1.2 h2:+0.8
+     kappa vs hier     G150 -1.2 [-4.3, +1.9] p=0.5 holm=1 tasks=250 | per-seed h0:-2.0 h1:+0.4 h2:-2.0
+        l1 vs hier     G25  +4.7 [-0.5, +9.9] p=0.091 holm=1 tasks=250 | per-seed h0:+3.2 h1:+4.0 h2:+6.8
+        l1 vs hier     G50  +1.1 [-2.7, +4.9] p=0.63 holm=1 tasks=250 | per-seed h0:+2.8 h1:-3.2 h2:+3.6
+        l1 vs hier     G100 +4.4 [+0.9, +7.9] p=0.017 holm=1 tasks=250 | per-seed h0:+2.8 h1:+3.2 h2:+7.2
+        l1 vs hier     G150 +4.7 [+1.2, +8.1] p=0.01 holm=1 tasks=250 | per-seed h0:+4.8 h1:+7.2 h2:+2.0
+       phi vs hier     G25  -1.3 [-3.2, +0.5] p=0.22 holm=1 tasks=250 | per-seed h0:-0.8 h1:-1.2 h2:-2.0
+       phi vs hier     G50  -1.9 [-4.0, +0.1] p=0.1 holm=1 tasks=250 | per-seed h0:-1.2 h1:-4.4 h2:+0.0
+       phi vs hier     G100 -1.3 [-3.3, +0.7] p=0.25 holm=1 tasks=250 | per-seed h0:-2.0 h1:-1.6 h2:-0.4
+       phi vs hier     G150 +0.5 [-1.9, +2.9] p=0.74 holm=1 tasks=250 | per-seed h0:+1.2 h1:+1.2 h2:-0.8
+   phi_exp vs hier     G25  -0.4 [-1.5, +0.7] p=0.63 holm=1 tasks=250 | per-seed h0:+1.2 h1:-1.2 h2:-1.2
+   phi_exp vs hier     G50  +0.4 [-1.6, +2.4] p=0.8 holm=1 tasks=250 | per-seed h0:-0.8 h1:+1.6 h2:+0.4
+   phi_exp vs hier     G100 +0.1 [-1.6, +1.9] p=1 holm=1 tasks=250 | per-seed h0:+0.8 h1:-0.4 h2:+0.0
+   phi_exp vs hier     G150 +1.9 [-0.4, +4.1] p=0.14 holm=1 tasks=250 | per-seed h0:+2.4 h1:+3.6 h2:-0.4
+   relabel vs hier     G25  +0.0 [-1.3, +1.3] p=1 holm=1 tasks=250 | per-seed h0:-0.4 h1:+0.4 h2:+0.0
+   relabel vs hier     G50  -2.7 [-5.1, -0.3] p=0.041 holm=1 tasks=250 | per-seed h0:-3.6 h1:-3.2 h2:-1.2
+   relabel vs hier     G100 +1.2 [-0.7, +3.2] p=0.29 holm=1 tasks=250 | per-seed h0:+2.0 h1:+0.8 h2:+0.8
+   relabel vs hier     G150 +0.8 [-1.5, +3.2] p=0.58 holm=1 tasks=250 | per-seed h0:+0.4 h1:+0.8 h2:+1.2
+    round1 vs hier     G25  +4.7 [-0.7, +9.9] p=0.091 holm=1 tasks=250 | per-seed h0:+3.2 h1:+4.0 h2:+6.8
+    round1 vs hier     G50  +1.1 [-2.7, +4.8] p=0.63 holm=1 tasks=250 | per-seed h0:+2.8 h1:-3.2 h2:+3.6
+    round1 vs hier     G100 +4.4 [+0.9, +8.0] p=0.017 holm=1 tasks=250 | per-seed h0:+2.8 h1:+3.2 h2:+7.2
+    round1 vs hier     G150 +4.7 [+1.2, +8.1] p=0.01 holm=1 tasks=250 | per-seed h0:+4.8 h1:+7.2 h2:+2.0
+    round2 vs hier     G25  +10.4 [+5.1, +15.9] p=0.00026 holm=0.032 tasks=250 | per-seed h0:+12.4 h1:+6.8 h2:+12.0
+    round2 vs hier     G50  +2.1 [-1.5, +5.9] p=0.28 holm=1 tasks=250 | per-seed h0:+2.4 h1:-2.8 h2:+6.8
+    round2 vs hier     G100 +6.5 [+2.8, +10.4] p=0.00081 holm=0.096 tasks=250 | per-seed h0:+6.4 h1:+6.4 h2:+6.8
+    round2 vs hier     G150 +6.5 [+3.1, +10.0] p=0.00027 holm=0.034 tasks=250 | per-seed h0:+5.6 h1:+10.0 h2:+4.0
+    round3 vs hier     G25  +5.1 [+0.3, +10.0] p=0.046 holm=1 tasks=250 | per-seed h0:+7.2 h1:+4.4 h2:+3.6
+    round3 vs hier     G50  +2.0 [-1.6, +5.7] p=0.32 holm=1 tasks=250 | per-seed h0:+5.2 h1:-0.4 h2:+1.2
+    round3 vs hier     G100 +5.7 [+2.4, +9.1] p=0.001 holm=0.12 tasks=250 | per-seed h0:+8.0 h1:+4.8 h2:+4.4
+    round3 vs hier     G150 +4.8 [+1.5, +8.1] p=0.0061 holm=0.67 tasks=250 | per-seed h0:+6.4 h1:+6.8 h2:+1.2
+    round4 vs hier     G25  +6.5 [+1.9, +11.3] p=0.0086 holm=0.94 tasks=250 | per-seed h0:+6.4 h1:+5.2 h2:+8.0
+    round4 vs hier     G50  +1.2 [-2.4, +4.8] p=0.57 holm=1 tasks=250 | per-seed h0:+3.6 h1:-1.2 h2:+1.2
+    round4 vs hier     G100 +6.0 [+2.5, +9.6] p=0.0011 holm=0.13 tasks=250 | per-seed h0:+10.4 h1:+4.4 h2:+3.2
+    round4 vs hier     G150 +5.3 [+2.1, +8.7] p=0.002 holm=0.23 tasks=250 | per-seed h0:+6.8 h1:+6.0 h2:+3.2
+       phi vs kappa    G25  -1.5 [-3.5, +0.4] p=0.18 holm=1 tasks=250 | per-seed h0:-0.4 h1:-0.8 h2:-3.2
+       phi vs kappa    G50  +0.8 [-1.6, +3.2] p=0.59 holm=1 tasks=250 | per-seed h0:+1.6 h1:-0.4 h2:+1.2
+       phi vs kappa    G100 -3.1 [-5.2, -1.1] p=0.0036 holm=0.41 tasks=250 | per-seed h0:-5.2 h1:-2.8 h2:-1.2
+       phi vs kappa    G150 +1.7 [-1.5, +4.9] p=0.33 holm=1 tasks=250 | per-seed h0:+3.2 h1:+0.8 h2:+1.2
+    round1 vs kappa    G25  +4.5 [-0.9, +10.0] p=0.12 holm=1 tasks=250 | per-seed h0:+3.6 h1:+4.4 h2:+5.6
+    round1 vs kappa    G50  +3.7 [-0.1, +7.7] p=0.073 holm=1 tasks=250 | per-seed h0:+5.6 h1:+0.8 h2:+4.8
+    round1 vs kappa    G100 +2.7 [-1.3, +6.8] p=0.23 holm=1 tasks=250 | per-seed h0:-0.4 h1:+2.0 h2:+6.4
+    round1 vs kappa    G150 +5.9 [+1.9, +9.9] p=0.0047 holm=0.52 tasks=250 | per-seed h0:+6.8 h1:+6.8 h2:+4.0
+      both vs l1       G25  -0.8 [-2.7, +0.9] p=0.47 holm=1 tasks=250 | per-seed h0:-0.4 h1:+1.2 h2:-3.2
+      both vs l1       G50  -2.1 [-4.3, -0.0] p=0.06 holm=1 tasks=250 | per-seed h0:-4.0 h1:+0.4 h2:-2.8
+      both vs l1       G100 -2.1 [-4.5, +0.1] p=0.093 holm=1 tasks=250 | per-seed h0:-0.8 h1:-3.2 h2:-2.4
+      both vs l1       G150 -1.3 [-4.4, +1.7] p=0.45 holm=1 tasks=250 | per-seed h0:+2.0 h1:-2.4 h2:-3.6
+  phi_round3 vs l1_round3 G25  -5.3 [-7.9, -2.9] p=2.5e-05 holm=0.0031 tasks=250 | per-seed h0:-8.4 h1:-6.0 h2:-1.6
+  phi_round3 vs l1_round3 G50  -1.9 [-4.5, +0.8] p=0.2 holm=1 tasks=250 | per-seed h0:-1.6 h1:-1.6 h2:-2.4
+  phi_round3 vs l1_round3 G100 -0.5 [-3.5, +2.4] p=0.79 holm=1 tasks=250 | per-seed h0:-2.4 h1:+1.2 h2:-0.4
+  phi_round3 vs l1_round3 G150 -2.1 [-5.5, +1.2] p=0.25 holm=1 tasks=250 | per-seed h0:-2.0 h1:-3.2 h2:-1.2
+    round3 vs l1_round3 G25  -3.1 [-5.1, -1.2] p=0.0024 holm=0.28 tasks=250 | per-seed h0:-0.8 h1:-6.0 h2:-2.4
+    round3 vs l1_round3 G50  -1.1 [-3.2, +1.1] p=0.39 holm=1 tasks=250 | per-seed h0:+0.4 h1:-1.2 h2:-2.4
+    round3 vs l1_round3 G100 +0.0 [-2.3, +2.1] p=1 holm=1 tasks=250 | per-seed h0:+0.0 h1:+0.4 h2:-0.4
+    round3 vs l1_round3 G150 -1.7 [-4.4, +1.1] p=0.25 holm=1 tasks=250 | per-seed h0:-0.8 h1:-2.0 h2:-2.4
+  phi_round4 vs l1_round4 G25  -4.8 [-7.5, -2.1] p=0.00055 holm=0.067 tasks=250 | per-seed h0:-5.2 h1:-4.4 h2:-4.8
+  phi_round4 vs l1_round4 G50  -3.3 [-5.9, -0.8] p=0.014 holm=1 tasks=250 | per-seed h0:-4.8 h1:-2.4 h2:-2.8
+  phi_round4 vs l1_round4 G100 -2.5 [-5.3, +0.3] p=0.094 holm=1 tasks=250 | per-seed h0:+1.6 h1:-5.6 h2:-3.6
+  phi_round4 vs l1_round4 G150 -3.7 [-6.8, -0.7] p=0.022 holm=1 tasks=250 | per-seed h0:-0.8 h1:-8.0 h2:-2.4
+    round4 vs l1_round4 G25  -4.1 [-7.7, -0.5] p=0.032 holm=1 tasks=250 | per-seed h0:-6.8 h1:-3.6 h2:-2.0
+    round4 vs l1_round4 G50  -3.6 [-6.7, -0.5] p=0.026 holm=1 tasks=250 | per-seed h0:-2.4 h1:-3.2 h2:-5.2
+    round4 vs l1_round4 G100 -1.2 [-4.3, +1.9] p=0.5 holm=1 tasks=250 | per-seed h0:+4.4 h1:-4.4 h2:-3.6
+    round4 vs l1_round4 G150 -3.1 [-6.5, +0.3] p=0.088 holm=1 tasks=250 | per-seed h0:+0.4 h1:-6.0 h2:-3.6
+      both vs phi      G25  +5.2 [+0.3, +10.1] p=0.045 holm=1 tasks=250 | per-seed h0:+3.6 h1:+6.4 h2:+5.6
+      both vs phi      G50  +0.8 [-2.5, +4.1] p=0.7 holm=1 tasks=250 | per-seed h0:+0.0 h1:+1.6 h2:+0.8
+      both vs phi      G100 +3.6 [+0.4, +6.9] p=0.04 holm=1 tasks=250 | per-seed h0:+4.0 h1:+1.6 h2:+5.2
+      both vs phi      G150 +2.8 [-0.5, +6.1] p=0.12 holm=1 tasks=250 | per-seed h0:+5.6 h1:+3.6 h2:-0.8
+       phi vs phi_exp  G25  -0.9 [-2.9, +1.1] p=0.43 holm=1 tasks=250 | per-seed h0:-2.0 h1:+0.0 h2:-0.8
+       phi vs phi_exp  G50  -2.3 [-4.5, -0.3] p=0.049 holm=1 tasks=250 | per-seed h0:-0.4 h1:-6.0 h2:-0.4
+       phi vs phi_exp  G100 -1.5 [-3.2, +0.3] p=0.15 holm=1 tasks=250 | per-seed h0:-2.8 h1:-1.2 h2:-0.4
+       phi vs phi_exp  G150 -1.3 [-4.0, +1.2] p=0.36 holm=1 tasks=250 | per-seed h0:-1.2 h1:-2.4 h2:-0.4
+       phi vs relabel  G25  -1.3 [-3.1, +0.4] p=0.19 holm=1 tasks=250 | per-seed h0:-0.4 h1:-1.6 h2:-2.0
+       phi vs relabel  G50  +0.8 [-1.7, +3.2] p=0.6 holm=1 tasks=250 | per-seed h0:+2.4 h1:-1.2 h2:+1.2
+       phi vs relabel  G100 -2.5 [-4.4, -0.8] p=0.0092 holm=0.99 tasks=250 | per-seed h0:-4.0 h1:-2.4 h2:-1.2
+       phi vs relabel  G150 -0.3 [-3.1, +2.4] p=0.92 holm=1 tasks=250 | per-seed h0:+0.8 h1:+0.4 h2:-2.0
+    round1 vs relabel  G25  +4.7 [-0.5, +10.0] p=0.096 holm=1 tasks=250 | per-seed h0:+3.6 h1:+3.6 h2:+6.8
+    round1 vs relabel  G50  +3.7 [+0.1, +7.5] p=0.051 holm=1 tasks=250 | per-seed h0:+6.4 h1:+0.0 h2:+4.8
+    round1 vs relabel  G100 +3.2 [-0.4, +6.9] p=0.1 holm=1 tasks=250 | per-seed h0:+0.8 h1:+2.4 h2:+6.4
+    round1 vs relabel  G150 +3.9 [+0.4, +7.3] p=0.032 holm=1 tasks=250 | per-seed h0:+4.4 h1:+6.4 h2:+0.8
+    ctrl2x vs round1   G25  +2.0 [-1.3, +5.5] p=0.28 holm=1 tasks=250 | per-seed h0:+4.4 h1:+2.0 h2:-0.4
+    ctrl2x vs round1   G50  +1.1 [-1.7, +4.0] p=0.53 holm=1 tasks=250 | per-seed h0:-2.4 h1:+6.0 h2:-0.4
+    ctrl2x vs round1   G100 +0.0 [-2.7, +2.7] p=1 holm=1 tasks=250 | per-seed h0:+1.6 h1:+1.6 h2:-3.2
+    ctrl2x vs round1   G150 +0.3 [-2.8, +3.3] p=0.93 holm=1 tasks=250 | per-seed h0:+0.4 h1:-0.8 h2:+1.2
+    round2 vs round1   G25  +5.7 [+2.0, +9.5] p=0.0031 holm=0.35 tasks=250 | per-seed h0:+9.2 h1:+2.8 h2:+5.2
+    round2 vs round1   G50  +1.1 [-2.0, +4.1] p=0.55 holm=1 tasks=250 | per-seed h0:-0.4 h1:+0.4 h2:+3.2
+    round2 vs round1   G100 +2.1 [-0.5, +4.9] p=0.15 holm=1 tasks=250 | per-seed h0:+3.6 h1:+3.2 h2:-0.4
+    round2 vs round1   G150 +1.9 [-0.7, +4.4] p=0.18 holm=1 tasks=250 | per-seed h0:+0.8 h1:+2.8 h2:+2.0
+    round3 vs round2   G25  -5.3 [-8.9, -1.7] p=0.0051 holm=0.56 tasks=250 | per-seed h0:-5.2 h1:-2.4 h2:-8.4
+    round3 vs round2   G50  -0.1 [-3.2, +2.9] p=1 holm=1 tasks=250 | per-seed h0:+2.8 h1:+2.4 h2:-5.6
+    round3 vs round2   G100 -0.8 [-3.9, +2.1] p=0.66 holm=1 tasks=250 | per-seed h0:+1.6 h1:-1.6 h2:-2.4
+    round3 vs round2   G150 -1.7 [-5.1, +1.6] p=0.34 holm=1 tasks=250 | per-seed h0:+0.8 h1:-3.2 h2:-2.8
+    round4 vs round2   G25  -3.9 [-7.5, -0.1] p=0.049 holm=1 tasks=250 | per-seed h0:-6.0 h1:-1.6 h2:-4.0
+    round4 vs round2   G50  -0.9 [-4.4, +2.5] p=0.65 holm=1 tasks=250 | per-seed h0:+1.2 h1:+1.6 h2:-5.6
+    round4 vs round2   G100 -0.5 [-3.2, +2.1] p=0.77 holm=1 tasks=250 | per-seed h0:+4.0 h1:-2.0 h2:-3.6
+    round4 vs round2   G150 -1.2 [-4.3, +1.7] p=0.49 holm=1 tasks=250 | per-seed h0:+1.2 h1:-4.0 h2:-0.8
+    round4 vs round3   G25  +1.5 [-1.5, +4.3] p=0.37 holm=1 tasks=250 | per-seed h0:-0.8 h1:+0.8 h2:+4.4
+    round4 vs round3   G50  -0.8 [-3.6, +1.9] p=0.64 holm=1 tasks=250 | per-seed h0:-1.6 h1:-0.8 h2:+0.0
+    round4 vs round3   G100 +0.3 [-2.4, +3.1] p=0.93 holm=1 tasks=250 | per-seed h0:+2.4 h1:-0.4 h2:-1.2
+    round4 vs round3   G150 +0.5 [-2.7, +3.7] p=0.8 holm=1 tasks=250 | per-seed h0:+0.4 h1:-0.8 h2:+2.0
+  pooled-over-G both_vs_hier           tasks=1000  +2.1 [+0.2, +4.1] p=0.037
+  pooled-over-G both_vs_l1             tasks=1000  -1.6 [-2.8, -0.4] p=0.0096
+  pooled-over-G both_vs_phi            tasks=1000  +3.1 [+1.2, +5.0] p=0.0016
+  pooled-over-G ctrl2x_vs_round1       tasks=1000  +0.8 [-0.7, +2.3] p=0.3
+  pooled-over-G flat_l1_exp_vs_flat    tasks=1000  +1.5 [-0.7, +3.7] p=0.21
+  pooled-over-G flat_l1_vs_flat        tasks=1000  +3.4 [+1.2, +5.6] p=0.0027
+  pooled-over-G flat_l1_vs_flat_l1_exp tasks=1000  +1.9 [-0.2, +4.0] p=0.084
+  pooled-over-G hier_vs_flat           tasks=1000  +0.7 [-1.7, +3.0] p=0.59
+  pooled-over-G kappa_vs_hier          tasks=1000  -0.5 [-1.7, +0.7] p=0.44
+  pooled-over-G l1_vs_hier             tasks=1000  +3.7 [+1.7, +5.7] p=0.00035
+  pooled-over-G phi_exp_vs_hier        tasks=1000  +0.5 [-0.4, +1.4] p=0.32
+  pooled-over-G phi_round3_vs_l1_round3 tasks=1000  -2.5 [-3.9, -1.0] p=0.00084
+  pooled-over-G phi_round4_vs_l1_round4 tasks=1000  -3.6 [-5.0, -2.2] p=5e-06
+  pooled-over-G phi_vs_hier            tasks=1000  -1.0 [-2.1, +0.0] p=0.07
+  pooled-over-G phi_vs_kappa           tasks=1000  -0.5 [-1.7, +0.7] p=0.46
+  pooled-over-G phi_vs_phi_exp         tasks=1000  -1.5 [-2.6, -0.4] p=0.0065
+  pooled-over-G phi_vs_relabel         tasks=1000  -0.8 [-1.9, +0.3] p=0.16
+  pooled-over-G relabel_vs_hier        tasks=1000  -0.2 [-1.2, +0.9] p=0.8
+  pooled-over-G round1_vs_hier         tasks=1000  +3.7 [+1.7, +5.7] p=0.00044
+  pooled-over-G round1_vs_kappa        tasks=1000  +4.2 [+1.9, +6.4] p=0.00016
+  pooled-over-G round1_vs_relabel      tasks=1000  +3.9 [+1.8, +5.9] p=0.00022
+  pooled-over-G round2_vs_ctrl2x       tasks=1000  +1.9 [+0.3, +3.5] p=0.023
+  pooled-over-G round2_vs_hier         tasks=1000  +6.4 [+4.3, +8.5] p=5e-06
+  pooled-over-G round2_vs_round1       tasks=1000  +2.7 [+1.2, +4.2] p=0.00051
+  pooled-over-G round3_vs_hier         tasks=1000  +4.4 [+2.5, +6.3] p=1e-05
+  pooled-over-G round3_vs_l1_round3    tasks=1000  -1.5 [-2.6, -0.3] p=0.013
+  pooled-over-G round3_vs_round2       tasks=1000  -2.0 [-3.7, -0.4] p=0.018
+  pooled-over-G round4_vs_hier         tasks=1000  +4.8 [+2.9, +6.7] p=1e-05
+  pooled-over-G round4_vs_l1_round4    tasks=1000  -3.0 [-4.6, -1.4] p=0.00038
+  pooled-over-G round4_vs_round2       tasks=1000  -1.6 [-3.3, -0.0] p=0.053
+  pooled-over-G round4_vs_round3       tasks=1000  +0.4 [-1.1, +1.8] p=0.65
+  route route_r0_h0      competence 0.6% high=False low=True
+  route route_r1_h0      competence 1.9% high=False low=True
+  route route_tau50_h0   competence 0.6% high=False low=True
+  route route_tau100_h0  competence 0.7% high=False low=True
+  route route_r0_h1      competence 0.8% high=False low=True
+  route route_r1_h1      competence 2.0% high=False low=True
+  route route_tau50_h1   competence 0.8% high=False low=True
+  route route_tau100_h1  competence 0.8% high=False low=True
+  route route_r0_h2      competence 1.0% high=False low=True
+  route route_r1_h2      competence 3.5% high=False low=True
+  route route_tau50_h2   competence 0.9% high=False low=True
+  route route_tau100_h2  competence 1.0% high=False low=True
+  competence share of failures: min 0.6% max 3.5%
+  seg hier     G50  seeds 3 planned_miss   12.0 model_err  242.9 miss  270.6 sub_step  298.2 progress   2.4
+  seg hier     G100 seeds 3 planned_miss   14.1 model_err  246.5 miss  267.7 sub_step  292.9 progress   1.6
+  seg hier     G150 seeds 3 planned_miss   15.8 model_err  255.1 miss  279.5 sub_step  296.3 progress   0.5
+  seg phi_exp  G50  seeds 3 planned_miss   11.8 model_err  234.3 miss  265.6 sub_step  302.2 progress   3.2
+  seg phi_exp  G100 seeds 3 planned_miss   14.1 model_err  247.0 miss  271.3 sub_step  294.7 progress   1.4
+  seg phi_exp  G150 seeds 3 planned_miss   15.2 model_err  252.7 miss  276.2 sub_step  295.4 progress   1.2
+  seg phi      G50  seeds 3 planned_miss   10.9 model_err  157.5 miss  165.7 sub_step  203.3 progress   5.0
+  seg phi      G100 seeds 3 planned_miss   12.7 model_err  164.6 miss  173.5 sub_step  194.4 progress   4.4
+  seg phi      G150 seeds 3 planned_miss   13.7 model_err  161.1 miss  171.5 sub_step  189.0 progress   3.1
+  seg l1       G50  seeds 3 planned_miss   13.1 model_err  191.0 miss  234.0 sub_step  308.9 progress   3.0
+  seg l1       G100 seeds 3 planned_miss   15.7 model_err  188.4 miss  249.7 sub_step  303.2 progress   3.2
+  seg l1       G150 seeds 3 planned_miss   18.0 model_err  190.9 miss  256.7 sub_step  301.8 progress   2.8
+  seg both     G50  seeds 3 planned_miss   11.6 model_err  153.2 miss  164.9 sub_step  230.0 progress   7.3
+  seg both     G100 seeds 3 planned_miss   14.2 model_err  149.9 miss  165.4 sub_step  213.9 progress   6.0
+  seg both     G150 seeds 3 planned_miss   14.9 model_err  154.4 miss  172.9 sub_step  209.7 progress   3.8
+  seg ours1    G50  seeds 3 planned_miss   15.6 model_err  174.4 miss  238.0 sub_step  315.7 progress   6.3
+  seg ours1    G100 seeds 3 planned_miss   19.7 model_err  171.9 miss  236.0 sub_step  305.4 progress   5.0
+  seg ours1    G150 seeds 3 planned_miss   21.1 model_err  175.3 miss  245.4 sub_step  305.0 progress   4.1
+  attr hier     G100 reached   6.8% competence   0.7% dynamics  92.6% (of failures: competence 0.7%)
+  attr hier     G150 reached   5.1% competence   0.6% dynamics  94.3% (of failures: competence 0.7%)
+  attr phi_exp  G100 reached   6.6% competence   0.9% dynamics  92.5% (of failures: competence 1.0%)
+  attr phi_exp  G150 reached   6.3% competence   0.6% dynamics  93.0% (of failures: competence 0.7%)
+  attr phi      G100 reached  19.3% competence   0.7% dynamics  80.1% (of failures: competence 0.8%)
+  attr phi      G150 reached  18.0% competence   0.6% dynamics  81.4% (of failures: competence 0.8%)
+  attr l1       G100 reached  11.6% competence   1.9% dynamics  86.5% (of failures: competence 2.2%)
+  attr l1       G150 reached   9.6% competence   2.3% dynamics  88.1% (of failures: competence 2.5%)
+  attr both     G100 reached  20.0% competence   0.9% dynamics  79.1% (of failures: competence 1.1%)
+  attr both     G150 reached  18.9% competence   1.0% dynamics  80.1% (of failures: competence 1.2%)
+  attr ours1    G100 reached  13.9% competence   4.5% dynamics  81.6% (of failures: competence 5.2%)
+  attr ours1    G150 reached  11.6% competence   5.1% dynamics  83.3% (of failures: competence 5.8%)
+  dagger pi0: M0: agent 256.7 expert 3.4 (n=3)  M1: agent 26.3 expert 2.9 (n=3)  M2: agent 24.9 expert 3.5 (n=3)
+  dagger pi1: M0: agent 224.6 expert 3.4 (n=3)  M1: agent 198.6 expert 2.9 (n=3)  M2: agent 93.4 expert 3.5 (n=3)
+  dagger pi2: M0: agent 209.3 expert 3.4 (n=3)  M1: agent 167.9 expert 2.9 (n=3)  M2: agent 179.9 expert 3.5 (n=3)
+  ensemble pilot {"ensSweep_b0_G100_full_s2001_train": {"success_rate": 0.34, "episodes": 50}, "ensSweep_b0_G100_full_s2002_train": {"success_rate": 0.42, "episodes": 50}, "ensSweep_b10_G100_full_s2001_train": {"success_rate": 0.36, "episodes": 50}, "ensSweep_b10_G100_full_s2002_train": {"success_rate": 0.36, "episodes": 50}, "ensSweep_b1_G100_full_s2001_train": {"success_rate": 0.36, "episodes": 50}, "ensSweep_b1_G100_full_s2002_train": {"success_rate": 0.44, "episodes": 50}, "ensSweep_b3_G100_full_s2001_train": {"success_rate": 0.42, "episodes": 50}, "ensSweep_b3_G100_full_s2002_train": {"success_rate": 0.38, "episodes": 50}, "ensSweep_single_G100_full_s2001_train": {"success_rate": 0.32, "episodes": 50}, "ensSweep_single_G100_full_s2002_train": {"success_rate": 0.4, "episodes": 50}}
+  landing prediction error (mean over 3 seeds): subgoal 254.8  low_level_model 240.5  phi 92.0
+===================== tworoom
+H1 seeds [0, 1, 2]
+  demo           mean    50.9  per-seed [51.0, 53.1, 48.8]
+  agent          mean   117.0  per-seed [117.2, 117.0, 116.9]
+  stay           mean   302.2  per-seed [306.4, 309.3, 290.8]
+  phix           mean   118.0  per-seed [118.3, 119.0, 116.8]
+  phi            mean    91.3  per-seed [91.2, 93.2, 89.6]
+  ll_demo        mean    28.0  per-seed [28.0, 28.0, 28.0]
+  ll_agent       mean   124.0  per-seed [123.6, 127.9, 120.7]
+  ll_adapt_demo  mean   113.8  per-seed [114.9, 115.8, 110.7]
+  ll_adapt       mean    76.5  per-seed [79.8, 79.7, 69.9]
+  ratio agent/demo (means) 2.3x per-seed [2.3, 2.2, 2.4]; medians 3x per-seed [3, 3, 3]
+  low-level ratio agent/demo 4.4x per-seed [4.4, 4.6, 4.3]
+  success flat         25:82.4 (sd 0.0, seeds 1) | 50:46.0 (sd 0.0, seeds 1) | 100:10.0 (sd 0.0, seeds 1)
+  success hier         25:78.7 (sd 0.2, seeds 3) | 50:79.6 (sd 1.2, seeds 3) | 100:73.2 (sd 4.3, seeds 3)
+  success phi_exp      25:80.5 (sd 1.0, seeds 3) | 50:77.7 (sd 2.3, seeds 3) | 100:67.3 (sd 4.8, seeds 3)
+  success phi          25:77.1 (sd 1.8, seeds 3) | 50:77.6 (sd 2.4, seeds 3) | 100:80.4 (sd 1.7, seeds 3)
+  success kappa        25:78.9 (sd 0.2, seeds 3) | 50:60.3 (sd 2.7, seeds 3) | 100:23.7 (sd 1.4, seeds 3)
+  success relabel      25:80.4 (sd 0.4, seeds 3) | 50:79.9 (sd 0.6, seeds 3) | 100:80.4 (sd 1.4, seeds 3)
+  success l1_exp       25:82.1 (sd 1.7, seeds 3) | 50:77.9 (sd 2.0, seeds 3) | 100:75.1 (sd 3.2, seeds 3)
+  success l1           25:83.5 (sd 1.2, seeds 3) | 50:82.4 (sd 1.2, seeds 3) | 100:78.9 (sd 4.2, seeds 3)
+  success both         25:81.2 (sd 2.2, seeds 3) | 50:83.2 (sd 0.7, seeds 3) | 100:86.3 (sd 2.3, seeds 3)
+  success round1       25:81.2 (sd 2.2, seeds 3) | 50:83.2 (sd 0.7, seeds 3) | 100:86.3 (sd 2.3, seeds 3)
+  success ctrl2x       25:81.5 (sd 0.6, seeds 3) | 50:84.8 (sd 1.4, seeds 3) | 100:84.4 (sd 1.6, seeds 3)
+  success round2       25:82.8 (sd 1.4, seeds 3) | 50:86.1 (sd 1.2, seeds 3) | 100:89.2 (sd 2.2, seeds 3)
+  success round3       25:82.9 (sd 1.3, seeds 3) | 50:88.5 (sd 2.2, seeds 3) | 100:92.8 (sd 3.5, seeds 3)
+  success l1_round2    25:84.7 (sd 0.8, seeds 3) | 50:84.8 (sd 1.7, seeds 3) | 100:80.5 (sd 2.4, seeds 3)
+    round2 vs ctrl2x   G25  +1.3 [-1.5, +4.1] p=0.41 holm=1 tasks=250 | per-seed h0:+1.6 h1:-0.8 h2:+3.2
+    round2 vs ctrl2x   G50  +1.3 [-2.0, +4.7] p=0.49 holm=1 tasks=250 | per-seed h0:+0.4 h1:+2.8 h2:+0.8
+    round2 vs ctrl2x   G100 +4.8 [+2.0, +7.6] p=0.001 holm=0.054 tasks=250 | per-seed h0:+2.8 h1:+7.2 h2:+4.4
+      hier vs flat     G25  -3.7 [-7.7, +0.4] p=0.087 holm=1 tasks=250 | per-seed h0:-4.0 h1:-3.6 h2:-3.6
+      hier vs flat     G50  +33.6 [+27.5, +39.7] p=5e-06 holm=0.00037 tasks=250 | per-seed h0:+33.6 h1:+34.8 h2:+32.4
+      hier vs flat     G100 +63.2 [+58.3, +68.0] p=5e-06 holm=0.00037 tasks=250 | per-seed h0:+66.8 h1:+64.4 h2:+58.4
+      both vs hier     G25  +2.5 [-0.5, +5.7] p=0.13 holm=1 tasks=250 | per-seed h0:+5.2 h1:+2.0 h2:+0.4
+      both vs hier     G50  +3.6 [+0.3, +6.9] p=0.041 holm=1 tasks=250 | per-seed h0:+2.8 h1:+2.8 h2:+5.2
+      both vs hier     G100 +13.1 [+9.3, +16.9] p=5e-06 holm=0.00037 tasks=250 | per-seed h0:+10.4 h1:+9.2 h2:+19.6
+     kappa vs hier     G25  +0.3 [-2.8, +3.3] p=0.93 holm=1 tasks=250 | per-seed h0:+0.8 h1:+0.0 h2:+0.0
+     kappa vs hier     G50  -19.3 [-24.1, -14.5] p=5e-06 holm=0.00037 tasks=250 | per-seed h0:-18.4 h1:-18.4 h2:-21.2
+     kappa vs hier     G100 -49.5 [-54.4, -44.5] p=5e-06 holm=0.00037 tasks=250 | per-seed h0:-51.6 h1:-52.0 h2:-44.8
+        l1 vs hier     G25  +4.8 [+1.9, +7.9] p=0.0025 holm=0.12 tasks=250 | per-seed h0:+4.8 h1:+6.0 h2:+3.6
+        l1 vs hier     G50  +2.8 [-0.4, +6.0] p=0.11 holm=1 tasks=250 | per-seed h0:+4.0 h1:+0.4 h2:+4.0
+        l1 vs hier     G100 +5.7 [+2.7, +8.9] p=0.00062 holm=0.034 tasks=250 | per-seed h0:+2.0 h1:+8.8 h2:+6.4
+    l1_exp vs hier     G25  +3.5 [+0.3, +6.7] p=0.045 holm=1 tasks=250 | per-seed h0:+3.2 h1:+5.2 h2:+2.0
+    l1_exp vs hier     G50  -1.7 [-4.9, +1.5] p=0.33 holm=1 tasks=250 | per-seed h0:-2.0 h1:-0.8 h2:-2.4
+    l1_exp vs hier     G100 +1.9 [-1.9, +5.6] p=0.36 holm=1 tasks=250 | per-seed h0:-2.0 h1:+4.0 h2:+3.6
+       phi vs hier     G25  -1.6 [-4.4, +1.2] p=0.31 holm=1 tasks=250 | per-seed h0:-1.2 h1:+0.0 h2:-3.6
+       phi vs hier     G50  -2.0 [-5.2, +1.2] p=0.26 holm=1 tasks=250 | per-seed h0:-0.8 h1:-1.6 h2:-3.6
+       phi vs hier     G100 +7.2 [+3.6, +10.8] p=0.00013 holm=0.0077 tasks=250 | per-seed h0:+4.8 h1:+6.8 h2:+10.0
+   phi_exp vs hier     G25  +1.9 [-0.4, +4.1] p=0.14 holm=1 tasks=250 | per-seed h0:+2.0 h1:+0.8 h2:+2.8
+   phi_exp vs hier     G50  -1.9 [-5.1, +1.3] p=0.29 holm=1 tasks=250 | per-seed h0:+0.0 h1:-5.6 h2:+0.0
+   phi_exp vs hier     G100 -5.9 [-9.5, -2.3] p=0.0022 holm=0.11 tasks=250 | per-seed h0:-4.4 h1:-7.6 h2:-5.6
+   relabel vs hier     G25  +1.7 [-0.8, +4.3] p=0.21 holm=1 tasks=250 | per-seed h0:+1.6 h1:+2.0 h2:+1.6
+   relabel vs hier     G50  +0.3 [-2.8, +3.5] p=0.93 holm=1 tasks=250 | per-seed h0:-0.4 h1:-0.4 h2:+1.6
+   relabel vs hier     G100 +7.2 [+3.7, +10.7] p=7.5e-05 holm=0.0043 tasks=250 | per-seed h0:+5.2 h1:+5.2 h2:+11.2
+    round1 vs hier     G25  +2.5 [-0.5, +5.7] p=0.13 holm=1 tasks=250 | per-seed h0:+5.2 h1:+2.0 h2:+0.4
+    round1 vs hier     G50  +3.6 [+0.4, +6.9] p=0.041 holm=1 tasks=250 | per-seed h0:+2.8 h1:+2.8 h2:+5.2
+    round1 vs hier     G100 +13.1 [+9.3, +16.8] p=5e-06 holm=0.00037 tasks=250 | per-seed h0:+10.4 h1:+9.2 h2:+19.6
+    round2 vs hier     G25  +4.1 [+0.9, +7.5] p=0.017 holm=0.74 tasks=250 | per-seed h0:+4.8 h1:+2.4 h2:+5.2
+    round2 vs hier     G50  +6.5 [+3.2, +9.9] p=0.00015 holm=0.0087 tasks=250 | per-seed h0:+7.2 h1:+6.0 h2:+6.4
+    round2 vs hier     G100 +16.0 [+12.4, +19.7] p=5e-06 holm=0.00037 tasks=250 | per-seed h0:+12.0 h1:+17.2 h2:+18.8
+    round3 vs hier     G25  +4.3 [+1.3, +7.3] p=0.0066 holm=0.3 tasks=250 | per-seed h0:+4.0 h1:+5.6 h2:+3.2
+    round3 vs hier     G50  +8.9 [+6.0, +11.9] p=5e-06 holm=0.00037 tasks=250 | per-seed h0:+11.2 h1:+5.6 h2:+10.0
+    round3 vs hier     G100 +19.6 [+15.9, +23.5] p=5e-06 holm=0.00037 tasks=250 | per-seed h0:+18.4 h1:+20.0 h2:+20.4
+       phi vs kappa    G25  -1.9 [-5.5, +1.7] p=0.35 holm=1 tasks=250 | per-seed h0:-2.0 h1:+0.0 h2:-3.6
+       phi vs kappa    G50  +17.3 [+12.3, +22.4] p=5e-06 holm=0.00037 tasks=250 | per-seed h0:+17.6 h1:+16.8 h2:+17.6
+       phi vs kappa    G100 +56.7 [+51.6, +61.7] p=5e-06 holm=0.00037 tasks=250 | per-seed h0:+56.4 h1:+58.8 h2:+54.8
+    round1 vs kappa    G25  +2.3 [-1.6, +6.3] p=0.3 holm=1 tasks=250 | per-seed h0:+4.4 h1:+2.0 h2:+0.4
+    round1 vs kappa    G50  +22.9 [+18.0, +27.9] p=5e-06 holm=0.00037 tasks=250 | per-seed h0:+21.2 h1:+21.2 h2:+26.4
+    round1 vs kappa    G100 +62.5 [+57.3, +67.6] p=5e-06 holm=0.00037 tasks=250 | per-seed h0:+62.0 h1:+61.2 h2:+64.4
+      both vs l1       G25  -2.3 [-5.1, +0.5] p=0.13 holm=1 tasks=250 | per-seed h0:+0.4 h1:-4.0 h2:-3.2
+      both vs l1       G50  +0.8 [-2.5, +4.1] p=0.69 holm=1 tasks=250 | per-seed h0:-1.2 h1:+2.4 h2:+1.2
+      both vs l1       G100 +7.3 [+4.3, +10.5] p=1.5e-05 holm=0.0009 tasks=250 | per-seed h0:+8.4 h1:+0.4 h2:+13.2
+  l1_round2 vs l1_ctrl2x G25  +0.8 [-1.1, +2.8] p=0.51 holm=1 tasks=250 | per-seed h0:-0.8 h1:+0.0 h2:+3.2
+  l1_round2 vs l1_ctrl2x G50  +1.2 [-1.5, +3.9] p=0.44 holm=1 tasks=250 | per-seed h0:+3.6 h1:+0.4 h2:-0.4
+  l1_round2 vs l1_ctrl2x G100 +0.1 [-3.1, +3.5] p=1 holm=1 tasks=250 | per-seed h0:-2.8 h1:+0.8 h2:+2.4
+        l1 vs l1_exp   G25  +1.3 [-0.8, +3.5] p=0.28 holm=1 tasks=250 | per-seed h0:+1.6 h1:+0.8 h2:+1.6
+        l1 vs l1_exp   G50  +4.5 [+1.5, +7.6] p=0.005 holm=0.24 tasks=250 | per-seed h0:+6.0 h1:+1.2 h2:+6.4
+        l1 vs l1_exp   G100 +3.9 [+0.5, +7.2] p=0.031 holm=1 tasks=250 | per-seed h0:+4.0 h1:+4.8 h2:+2.8
+    round2 vs l1_round2 G25  -1.9 [-4.9, +1.2] p=0.27 holm=1 tasks=250 | per-seed h0:-1.2 h1:-4.4 h2:+0.0
+    round2 vs l1_round2 G50  +1.3 [-1.9, +4.5] p=0.46 holm=1 tasks=250 | per-seed h0:+0.8 h1:+1.2 h2:+2.0
+    round2 vs l1_round2 G100 +8.7 [+5.6, +11.9] p=5e-06 holm=0.00037 tasks=250 | per-seed h0:+8.0 h1:+8.8 h2:+9.2
+      both vs phi      G25  +4.1 [+1.3, +7.1] p=0.0061 holm=0.29 tasks=250 | per-seed h0:+6.4 h1:+2.0 h2:+4.0
+      both vs phi      G50  +5.6 [+2.3, +8.9] p=0.0016 holm=0.081 tasks=250 | per-seed h0:+3.6 h1:+4.4 h2:+8.8
+      both vs phi      G100 +5.9 [+3.2, +8.7] p=6.5e-05 holm=0.0038 tasks=250 | per-seed h0:+5.6 h1:+2.4 h2:+9.6
+       phi vs phi_exp  G25  -3.5 [-6.5, -0.4] p=0.031 holm=1 tasks=250 | per-seed h0:-3.2 h1:-0.8 h2:-6.4
+       phi vs phi_exp  G50  -0.1 [-3.7, +3.5] p=1 holm=1 tasks=250 | per-seed h0:-0.8 h1:+4.0 h2:-3.6
+       phi vs phi_exp  G100 +13.1 [+9.5, +16.7] p=5e-06 holm=0.00037 tasks=250 | per-seed h0:+9.2 h1:+14.4 h2:+15.6
+       phi vs relabel  G25  -3.3 [-6.3, -0.3] p=0.04 holm=1 tasks=250 | per-seed h0:-2.8 h1:-2.0 h2:-5.2
+       phi vs relabel  G50  -2.3 [-5.6, +0.9] p=0.21 holm=1 tasks=250 | per-seed h0:-0.4 h1:-1.2 h2:-5.2
+       phi vs relabel  G100 +0.0 [-2.9, +2.8] p=1 holm=1 tasks=250 | per-seed h0:-0.4 h1:+1.6 h2:-1.2
+    round1 vs relabel  G25  +0.8 [-2.4, +4.0] p=0.69 holm=1 tasks=250 | per-seed h0:+3.6 h1:+0.0 h2:-1.2
+    round1 vs relabel  G50  +3.3 [-0.0, +6.8] p=0.065 holm=1 tasks=250 | per-seed h0:+3.2 h1:+3.2 h2:+3.6
+    round1 vs relabel  G100 +5.9 [+2.5, +9.1] p=0.00061 holm=0.034 tasks=250 | per-seed h0:+5.2 h1:+4.0 h2:+8.4
+    ctrl2x vs round1   G25  +0.3 [-2.8, +3.3] p=0.93 holm=1 tasks=250 | per-seed h0:-2.0 h1:+1.2 h2:+1.6
+    ctrl2x vs round1   G50  +1.6 [-1.7, +4.9] p=0.39 holm=1 tasks=250 | per-seed h0:+4.0 h1:+0.4 h2:+0.4
+    ctrl2x vs round1   G100 -1.9 [-4.8, +1.1] p=0.25 holm=1 tasks=250 | per-seed h0:-1.2 h1:+0.8 h2:-5.2
+    round2 vs round1   G25  +1.6 [-1.3, +4.5] p=0.33 holm=1 tasks=250 | per-seed h0:-0.4 h1:+0.4 h2:+4.8
+    round2 vs round1   G50  +2.9 [-0.3, +6.0] p=0.08 holm=1 tasks=250 | per-seed h0:+4.4 h1:+3.2 h2:+1.2
+    round2 vs round1   G100 +2.9 [+0.1, +5.7] p=0.056 holm=1 tasks=250 | per-seed h0:+1.6 h1:+8.0 h2:-0.8
+    round3 vs round2   G25  +0.1 [-2.5, +2.8] p=1 holm=1 tasks=250 | per-seed h0:-0.8 h1:+3.2 h2:-2.0
+    round3 vs round2   G50  +2.4 [-0.1, +5.1] p=0.092 holm=1 tasks=250 | per-seed h0:+4.0 h1:-0.4 h2:+3.6
+    round3 vs round2   G100 +3.6 [+1.3, +6.0] p=0.0042 holm=0.21 tasks=250 | per-seed h0:+6.4 h1:+2.8 h2:+1.6
+  pooled-over-G both_vs_hier           tasks= 750  +6.4 [+4.4, +8.4] p=5e-06
+  pooled-over-G both_vs_l1             tasks= 750  +2.0 [+0.2, +3.8] p=0.039
+  pooled-over-G both_vs_phi            tasks= 750  +5.2 [+3.5, +7.0] p=5e-06
+  pooled-over-G ctrl2x_vs_round1       tasks= 750  +0.0 [-1.8, +1.8] p=1
+  pooled-over-G hier_vs_flat           tasks= 750 +31.0 [+27.5, +34.6] p=5e-06
+  pooled-over-G kappa_vs_hier          tasks= 750 -22.8 [-25.8, -20.0] p=5e-06
+  pooled-over-G l1_exp_vs_hier         tasks= 750  +1.2 [-0.8, +3.2] p=0.25
+  pooled-over-G l1_round2_vs_l1_ctrl2x tasks= 750  +0.7 [-0.8, +2.3] p=0.4
+  pooled-over-G l1_vs_hier             tasks= 750  +4.4 [+2.6, +6.2] p=1e-05
+  pooled-over-G l1_vs_l1_exp           tasks= 750  +3.2 [+1.6, +4.9] p=0.00018
+  pooled-over-G phi_exp_vs_hier        tasks= 750  -2.0 [-3.7, -0.2] p=0.038
+  pooled-over-G phi_vs_hier            tasks= 750  +1.2 [-0.7, +3.1] p=0.23
+  pooled-over-G phi_vs_kappa           tasks= 750 +24.0 [+20.9, +27.2] p=5e-06
+  pooled-over-G phi_vs_phi_exp         tasks= 750  +3.2 [+1.1, +5.3] p=0.0031
+  pooled-over-G phi_vs_relabel         tasks= 750  -1.9 [-3.6, -0.1] p=0.046
+  pooled-over-G relabel_vs_hier        tasks= 750  +3.1 [+1.3, +4.9] p=0.00089
+  pooled-over-G round1_vs_hier         tasks= 750  +6.4 [+4.4, +8.4] p=5e-06
+  pooled-over-G round1_vs_kappa        tasks= 750 +29.2 [+26.0, +32.4] p=5e-06
+  pooled-over-G round1_vs_relabel      tasks= 750  +3.3 [+1.4, +5.2] p=0.00078
+  pooled-over-G round2_vs_ctrl2x       tasks= 750  +2.5 [+0.8, +4.2] p=0.0061
+  pooled-over-G round2_vs_hier         tasks= 750  +8.9 [+6.9, +10.9] p=5e-06
+  pooled-over-G round2_vs_l1_round2    tasks= 750  +2.7 [+0.9, +4.5] p=0.0043
+  pooled-over-G round2_vs_round1       tasks= 750  +2.5 [+0.8, +4.2] p=0.0052
+  pooled-over-G round3_vs_hier         tasks= 750 +10.9 [+9.0, +12.9] p=5e-06
+  pooled-over-G round3_vs_round2       tasks= 750  +2.0 [+0.6, +3.5] p=0.0085
+  route route_r0_h0      competence 10.2% high=False low=True
+  route route_r1_h0      competence 10.4% high=False low=True
+  route route_tau50_h0   competence 10.4% high=False low=True
+  route route_tau100_h0  competence 10.5% high=False low=True
+  route route_r0_h1      competence 11.6% high=False low=True
+  route route_r1_h1      competence 8.6% high=False low=True
+  route route_tau50_h1   competence 10.3% high=False low=True
+  route route_tau100_h1  competence 12.7% high=False low=True
+  route route_r0_h2      competence 11.4% high=False low=True
+  route route_r1_h2      competence 9.5% high=False low=True
+  route route_tau50_h2   competence 11.4% high=False low=True
+  route route_tau100_h2  competence 12.2% high=False low=True
+  competence share of failures: min 8.6% max 12.7%
+  seg hier     G50  seeds 3 planned_miss   19.2 model_err   76.2 miss   67.8 sub_step  332.3 progress   7.3
+  seg hier     G100 seeds 3 planned_miss   21.5 model_err   76.4 miss   76.8 sub_step  304.2 progress   4.1
+  seg phi_exp  G50  seeds 3 planned_miss   19.6 model_err   82.7 miss   80.9 sub_step  331.2 progress   5.7
+  seg phi_exp  G100 seeds 3 planned_miss   23.6 model_err   76.9 miss   81.4 sub_step  289.4 progress   2.5
+  seg phi      G50  seeds 3 planned_miss   19.9 model_err   82.2 miss   78.5 sub_step  326.9 progress   9.9
+  seg phi      G100 seeds 3 planned_miss   21.5 model_err   90.9 miss   88.2 sub_step  327.4 progress   6.4
+  seg l1       G50  seeds 3 planned_miss    8.6 model_err   44.5 miss   50.8 sub_step  328.5 progress   7.3
+  seg l1       G100 seeds 3 planned_miss   10.2 model_err   42.3 miss   53.7 sub_step  311.0 progress   2.5
+  seg both     G50  seeds 3 planned_miss    9.4 model_err   51.3 miss   55.0 sub_step  331.5 progress   6.6
+  seg both     G100 seeds 3 planned_miss   10.8 model_err   56.7 miss   67.6 sub_step  328.3 progress   8.2
+  seg ours1    G50  seeds 3 planned_miss    8.4 model_err   37.2 miss   46.3 sub_step  333.9 progress   8.2
+  seg ours1    G100 seeds 3 planned_miss    9.9 model_err   35.7 miss   47.2 sub_step  311.1 progress   3.1
+  attr hier     G50  reached  53.1% competence   3.8% dynamics  43.1% (of failures: competence 8.2%)
+  attr hier     G100 reached  49.2% competence   6.8% dynamics  44.1% (of failures: competence 13.3%)
+  attr phi_exp  G50  reached  48.6% competence   4.5% dynamics  46.9% (of failures: competence 8.8%)
+  attr phi_exp  G100 reached  47.9% competence   7.2% dynamics  45.0% (of failures: competence 13.8%)
+  attr phi      G50  reached  48.9% competence   4.5% dynamics  46.6% (of failures: competence 8.9%)
+  attr phi      G100 reached  45.4% competence   6.7% dynamics  47.9% (of failures: competence 12.3%)
+  attr l1       G50  reached  59.0% competence   2.8% dynamics  38.2% (of failures: competence 6.8%)
+  attr l1       G100 reached  57.2% competence   4.0% dynamics  38.8% (of failures: competence 9.4%)
+  attr both     G50  reached  56.2% competence   3.1% dynamics  40.7% (of failures: competence 7.1%)
+  attr both     G100 reached  52.5% competence   4.9% dynamics  42.6% (of failures: competence 10.4%)
+  attr ours1    G50  reached  60.9% competence   2.5% dynamics  36.6% (of failures: competence 6.4%)
+  attr ours1    G100 reached  59.9% competence   4.2% dynamics  35.9% (of failures: competence 10.6%)
+  dagger pi0: M0: agent 97.8 expert 17.6 (n=3)  M1: agent 31.5 expert 3.8 (n=3)  M2: agent 30.3 expert 4.6 (n=3)
+  dagger pi1: M0: agent 140.7 expert 17.6 (n=3)  M1: agent 60.2 expert 3.8 (n=3)  M2: agent 36.8 expert 4.6 (n=3)
+  dagger pi2: M0: agent 145.9 expert 17.6 (n=3)  M1: agent 62.6 expert 3.8 (n=3)  M2: agent 49.7 expert 4.6 (n=3)
+  landing prediction error (mean over 3 seeds): subgoal 117.0  low_level_model 110.9  phi 91.3
+===================== scene
+H1 seeds [0, 1, 2]
+  demo           mean     6.5  per-seed [6.4, 6.6, 6.6]
+  agent          mean   109.6  per-seed [110.7, 108.7, 109.4]
+  stay           mean    68.7  per-seed [68.6, 69.9, 67.4]
+  phix           mean   109.7  per-seed [110.7, 108.8, 109.5]
+  phi            mean    56.9  per-seed [57.7, 57.1, 56.0]
+  ll_demo        mean     7.6  per-seed [7.6, 7.6, 7.6]
+  ll_agent       mean   106.2  per-seed [107.5, 104.5, 106.7]
+  ll_adapt_demo  mean   101.0  per-seed [102.4, 99.2, 101.3]
+  ll_adapt       mean    41.0  per-seed [40.6, 40.8, 41.7]
+  ratio agent/demo (means) 16.8x per-seed [17.3, 16.5, 16.6]; medians 111x per-seed [121, 93, 119]
+  low-level ratio agent/demo 14.0x per-seed [14.2, 13.8, 14.1]
+  success flat         25:39.2 (sd 0.0, seeds 1) | 50:33.2 (sd 0.0, seeds 1) | 100:22.0 (sd 0.0, seeds 1) | 150:18.0 (sd 0.0, seeds 1)
+  success hier         25:32.4 (sd 1.2, seeds 3) | 50:28.0 (sd 1.8, seeds 3) | 100:28.4 (sd 0.4, seeds 3) | 150:27.7 (sd 1.8, seeds 3)
+  success phi_exp      25:31.2 (sd 0.8, seeds 3) | 50:27.5 (sd 1.8, seeds 3) | 100:29.2 (sd 2.4, seeds 3) | 150:26.8 (sd 1.8, seeds 3)
+  success phi          25:30.8 (sd 1.4, seeds 3) | 50:28.9 (sd 1.7, seeds 3) | 100:28.1 (sd 1.2, seeds 3) | 150:30.8 (sd 1.1, seeds 3)
+  success kappa        25:34.0 (sd 1.4, seeds 3) | 50:29.2 (sd 1.4, seeds 3) | 100:25.2 (sd 2.0, seeds 3) | 150:20.9 (sd 0.5, seeds 3)
+  success relabel      25:29.9 (sd 1.6, seeds 3) | 50:29.1 (sd 0.5, seeds 3) | 100:28.4 (sd 0.4, seeds 3) | 150:27.5 (sd 0.6, seeds 3)
+  success l1_exp       25:28.3 (sd 0.6, seeds 3) | 50:27.9 (sd 0.6, seeds 3) | 100:29.6 (sd 2.8, seeds 3) | 150:25.6 (sd 1.8, seeds 3)
+  success l1           25:42.8 (sd 1.7, seeds 3) | 50:39.2 (sd 2.6, seeds 3) | 100:36.8 (sd 1.6, seeds 3) | 150:38.0 (sd 2.1, seeds 3)
+  success flat_l1      25:44.0 (sd 1.8, seeds 3) | 50:36.3 (sd 1.3, seeds 3) | 100:24.3 (sd 1.7, seeds 3) | 150:19.7 (sd 2.2, seeds 3)
+  success both         25:40.0 (sd 3.5, seeds 3) | 50:36.7 (sd 0.5, seeds 3) | 100:37.2 (sd 1.8, seeds 3) | 150:37.5 (sd 0.2, seeds 3)
+  success round1       25:42.8 (sd 1.7, seeds 3) | 50:39.2 (sd 2.6, seeds 3) | 100:36.8 (sd 1.6, seeds 3) | 150:38.0 (sd 2.1, seeds 3)
+  success ctrl2x       25:46.1 (sd 2.0, seeds 3) | 50:37.1 (sd 0.6, seeds 3) | 100:40.3 (sd 4.6, seeds 3) | 150:38.7 (sd 1.7, seeds 3)
+  success round2       25:48.0 (sd 2.1, seeds 3) | 50:42.4 (sd 1.7, seeds 3) | 100:37.9 (sd 0.5, seeds 3) | 150:35.1 (sd 1.3, seeds 3)
+    round2 vs ctrl2x   G25  +1.9 [-2.3, +6.0] p=0.42 holm=1 tasks=250 | per-seed h0:+4.4 h1:+0.8 h2:+0.4
+    round2 vs ctrl2x   G50  +5.3 [+1.3, +9.2] p=0.01 holm=0.54 tasks=250 | per-seed h0:+5.2 h1:+6.8 h2:+4.0
+    round2 vs ctrl2x   G100 -2.4 [-6.4, +1.6] p=0.27 holm=1 tasks=250 | per-seed h0:-8.0 h1:+0.4 h2:+0.4
+    round2 vs ctrl2x   G150 -3.6 [-7.1, -0.1] p=0.053 holm=1 tasks=250 | per-seed h0:-0.8 h1:-4.4 h2:-5.6
+   flat_l1 vs flat     G25  +4.8 [-1.9, +11.3] p=0.17 holm=1 tasks=250 | per-seed h0:+6.4 h1:+2.8 h2:+5.2
+   flat_l1 vs flat     G50  +3.1 [-2.3, +8.3] p=0.28 holm=1 tasks=250 | per-seed h0:+3.6 h1:+4.0 h2:+1.6
+   flat_l1 vs flat     G100 +2.3 [-1.7, +6.1] p=0.29 holm=1 tasks=250 | per-seed h0:+3.6 h1:+2.8 h2:+0.4
+   flat_l1 vs flat     G150 +1.7 [-2.3, +5.7] p=0.45 holm=1 tasks=250 | per-seed h0:+1.6 h1:+4.0 h2:-0.4
+      hier vs flat     G25  -6.8 [-12.3, -1.5] p=0.017 holm=0.86 tasks=250 | per-seed h0:-8.0 h1:-5.6 h2:-6.8
+      hier vs flat     G50  -5.2 [-10.7, +0.1] p=0.069 holm=1 tasks=250 | per-seed h0:-7.2 h1:-3.6 h2:-4.8
+      hier vs flat     G100 +6.4 [+1.5, +11.3] p=0.014 holm=0.72 tasks=250 | per-seed h0:+6.8 h1:+6.4 h2:+6.0
+      hier vs flat     G150 +9.7 [+4.7, +14.8] p=0.00026 holm=0.016 tasks=250 | per-seed h0:+8.0 h1:+11.6 h2:+9.6
+      both vs hier     G25  +7.6 [+2.4, +12.8] p=0.0057 holm=0.31 tasks=250 | per-seed h0:+6.4 h1:+10.4 h2:+6.0
+      both vs hier     G50  +8.7 [+4.8, +12.5] p=4e-05 holm=0.0028 tasks=250 | per-seed h0:+11.2 h1:+6.8 h2:+8.0
+      both vs hier     G100 +8.8 [+4.7, +13.1] p=7.5e-05 holm=0.005 tasks=250 | per-seed h0:+8.8 h1:+6.8 h2:+10.8
+      both vs hier     G150 +9.7 [+5.5, +14.1] p=3e-05 holm=0.0021 tasks=250 | per-seed h0:+11.6 h1:+8.0 h2:+9.6
+     kappa vs hier     G25  +1.6 [-1.3, +4.5] p=0.33 holm=1 tasks=250 | per-seed h0:+4.4 h1:+0.0 h2:+0.4
+     kappa vs hier     G50  +1.2 [-2.1, +4.7] p=0.54 holm=1 tasks=250 | per-seed h0:+3.6 h1:-2.0 h2:+2.0
+     kappa vs hier     G100 -3.2 [-6.9, +0.4] p=0.11 holm=1 tasks=250 | per-seed h0:-1.6 h1:-3.2 h2:-4.8
+     kappa vs hier     G150 -6.8 [-10.4, -3.2] p=0.0004 holm=0.023 tasks=250 | per-seed h0:-4.8 h1:-8.4 h2:-7.2
+        l1 vs hier     G25  +10.4 [+5.3, +15.6] p=0.00012 holm=0.0082 tasks=250 | per-seed h0:+12.8 h1:+10.0 h2:+8.4
+        l1 vs hier     G50  +11.2 [+7.6, +14.9] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+10.8 h1:+9.2 h2:+13.6
+        l1 vs hier     G100 +8.4 [+4.0, +12.7] p=0.00022 holm=0.014 tasks=250 | per-seed h0:+6.4 h1:+8.4 h2:+10.4
+        l1 vs hier     G150 +10.3 [+6.3, +14.3] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+10.4 h1:+10.8 h2:+9.6
+    l1_exp vs hier     G25  -4.1 [-8.5, +0.3] p=0.08 holm=1 tasks=250 | per-seed h0:-2.4 h1:-5.2 h2:-4.8
+    l1_exp vs hier     G50  -0.1 [-3.9, +3.7] p=1 holm=1 tasks=250 | per-seed h0:+1.2 h1:-1.6 h2:+0.0
+    l1_exp vs hier     G100 +1.2 [-2.4, +4.8] p=0.56 holm=1 tasks=250 | per-seed h0:+2.8 h1:+2.4 h2:-1.6
+    l1_exp vs hier     G150 -2.1 [-5.6, +1.3] p=0.26 holm=1 tasks=250 | per-seed h0:-0.8 h1:-5.6 h2:+0.0
+       phi vs hier     G25  -1.6 [-5.7, +2.5] p=0.48 holm=1 tasks=250 | per-seed h0:+0.8 h1:-2.4 h2:-3.2
+       phi vs hier     G50  +0.9 [-2.7, +4.5] p=0.67 holm=1 tasks=250 | per-seed h0:+4.8 h1:-2.0 h2:+0.0
+       phi vs hier     G100 -0.3 [-3.9, +3.2] p=0.94 holm=1 tasks=250 | per-seed h0:+0.4 h1:-1.6 h2:+0.4
+       phi vs hier     G150 +3.1 [-0.4, +6.5] p=0.096 holm=1 tasks=250 | per-seed h0:+4.0 h1:+2.4 h2:+2.8
+   phi_exp vs hier     G25  -1.2 [-3.3, +0.9] p=0.34 holm=1 tasks=250 | per-seed h0:+0.8 h1:-3.2 h2:-1.2
+   phi_exp vs hier     G50  -0.5 [-3.2, +2.1] p=0.77 holm=1 tasks=250 | per-seed h0:+1.6 h1:-0.4 h2:-2.8
+   phi_exp vs hier     G100 +0.8 [-2.3, +3.9] p=0.68 holm=1 tasks=250 | per-seed h0:+2.0 h1:+2.0 h2:-1.6
+   phi_exp vs hier     G150 -0.9 [-3.9, +2.0] p=0.6 holm=1 tasks=250 | per-seed h0:+0.4 h1:-4.4 h2:+1.2
+   relabel vs hier     G25  -2.5 [-5.3, +0.3] p=0.099 holm=1 tasks=250 | per-seed h0:-1.6 h1:-2.0 h2:-4.0
+   relabel vs hier     G50  +1.1 [-2.1, +4.3] p=0.57 holm=1 tasks=250 | per-seed h0:+2.8 h1:+0.0 h2:+0.4
+   relabel vs hier     G100 -0.0 [-3.5, +3.3] p=1 holm=1 tasks=250 | per-seed h0:+0.0 h1:+0.0 h2:+0.0
+   relabel vs hier     G150 -0.3 [-3.6, +3.1] p=0.94 holm=1 tasks=250 | per-seed h0:+1.6 h1:-2.8 h2:+0.4
+    round1 vs hier     G25  +10.4 [+5.2, +15.6] p=0.00017 holm=0.011 tasks=250 | per-seed h0:+12.8 h1:+10.0 h2:+8.4
+    round1 vs hier     G50  +11.2 [+7.5, +14.9] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+10.8 h1:+9.2 h2:+13.6
+    round1 vs hier     G100 +8.4 [+4.0, +12.7] p=0.00028 holm=0.017 tasks=250 | per-seed h0:+6.4 h1:+8.4 h2:+10.4
+    round1 vs hier     G150 +10.3 [+6.3, +14.4] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+10.4 h1:+10.8 h2:+9.6
+    round2 vs hier     G25  +15.6 [+10.4, +20.8] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+18.0 h1:+15.6 h2:+13.2
+    round2 vs hier     G50  +14.4 [+10.1, +18.8] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+15.6 h1:+14.8 h2:+12.8
+    round2 vs hier     G100 +9.5 [+5.1, +13.9] p=5e-05 holm=0.0034 tasks=250 | per-seed h0:+8.8 h1:+10.0 h2:+9.6
+    round2 vs hier     G150 +7.3 [+3.3, +11.2] p=0.00038 holm=0.022 tasks=250 | per-seed h0:+10.0 h1:+6.0 h2:+6.0
+       phi vs kappa    G25  -3.2 [-7.5, +1.1] p=0.16 holm=1 tasks=250 | per-seed h0:-3.6 h1:-2.4 h2:-3.6
+       phi vs kappa    G50  -0.3 [-4.1, +3.6] p=0.95 holm=1 tasks=250 | per-seed h0:+1.2 h1:+0.0 h2:-2.0
+       phi vs kappa    G100 +2.9 [-0.8, +6.7] p=0.14 holm=1 tasks=250 | per-seed h0:+2.0 h1:+1.6 h2:+5.2
+       phi vs kappa    G150 +9.9 [+6.1, +13.6] p=1e-05 holm=0.00074 tasks=250 | per-seed h0:+8.8 h1:+10.8 h2:+10.0
+    round1 vs kappa    G25  +8.8 [+3.3, +14.3] p=0.0021 holm=0.11 tasks=250 | per-seed h0:+8.4 h1:+10.0 h2:+8.0
+    round1 vs kappa    G50  +10.0 [+5.7, +14.5] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+7.2 h1:+11.2 h2:+11.6
+    round1 vs kappa    G100 +11.6 [+7.2, +16.0] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+8.0 h1:+11.6 h2:+15.2
+    round1 vs kappa    G150 +17.1 [+12.9, +21.3] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+15.2 h1:+19.2 h2:+16.8
+      both vs l1       G25  -2.8 [-6.8, +1.2] p=0.19 holm=1 tasks=250 | per-seed h0:-6.4 h1:+0.4 h2:-2.4
+      both vs l1       G50  -2.5 [-6.1, +1.2] p=0.19 holm=1 tasks=250 | per-seed h0:+0.4 h1:-2.4 h2:-5.6
+      both vs l1       G100 +0.4 [-3.3, +4.1] p=0.89 holm=1 tasks=250 | per-seed h0:+2.4 h1:-1.6 h2:+0.4
+      both vs l1       G150 -0.5 [-4.3, +3.1] p=0.83 holm=1 tasks=250 | per-seed h0:+1.2 h1:-2.8 h2:+0.0
+        l1 vs l1_exp   G25  +14.5 [+9.3, +19.7] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+15.2 h1:+15.2 h2:+13.2
+        l1 vs l1_exp   G50  +11.3 [+7.6, +15.2] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+9.6 h1:+10.8 h2:+13.6
+        l1 vs l1_exp   G100 +7.2 [+2.9, +11.5] p=0.0014 holm=0.08 tasks=250 | per-seed h0:+3.6 h1:+6.0 h2:+12.0
+        l1 vs l1_exp   G150 +12.4 [+8.3, +16.5] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+11.2 h1:+16.4 h2:+9.6
+      both vs phi      G25  +9.2 [+4.8, +13.6] p=7e-05 holm=0.0048 tasks=250 | per-seed h0:+5.6 h1:+12.8 h2:+9.2
+      both vs phi      G50  +7.7 [+3.7, +11.7] p=0.00023 holm=0.015 tasks=250 | per-seed h0:+6.4 h1:+8.8 h2:+8.0
+      both vs phi      G100 +9.1 [+5.2, +12.9] p=1.5e-05 holm=0.0011 tasks=250 | per-seed h0:+8.4 h1:+8.4 h2:+10.4
+      both vs phi      G150 +6.7 [+2.7, +10.7] p=0.0016 holm=0.089 tasks=250 | per-seed h0:+7.6 h1:+5.6 h2:+6.8
+       phi vs phi_exp  G25  -0.4 [-4.4, +3.6] p=0.9 holm=1 tasks=250 | per-seed h0:+0.0 h1:+0.8 h2:-2.0
+       phi vs phi_exp  G50  +1.5 [-2.1, +5.1] p=0.48 holm=1 tasks=250 | per-seed h0:+3.2 h1:-1.6 h2:+2.8
+       phi vs phi_exp  G100 -1.1 [-4.9, +2.7] p=0.63 holm=1 tasks=250 | per-seed h0:-1.6 h1:-3.6 h2:+2.0
+       phi vs phi_exp  G150 +4.0 [+0.3, +7.7] p=0.043 holm=1 tasks=250 | per-seed h0:+3.6 h1:+6.8 h2:+1.6
+       phi vs relabel  G25  +0.9 [-2.9, +4.7] p=0.68 holm=1 tasks=250 | per-seed h0:+2.4 h1:-0.4 h2:+0.8
+       phi vs relabel  G50  -0.1 [-4.0, +3.7] p=1 holm=1 tasks=250 | per-seed h0:+2.0 h1:-2.0 h2:-0.4
+       phi vs relabel  G100 -0.3 [-3.9, +3.3] p=0.94 holm=1 tasks=250 | per-seed h0:+0.4 h1:-1.6 h2:+0.4
+       phi vs relabel  G150 +3.3 [-0.3, +6.8] p=0.079 holm=1 tasks=250 | per-seed h0:+2.4 h1:+5.2 h2:+2.4
+    round1 vs relabel  G25  +12.9 [+7.9, +18.0] p=1e-05 holm=0.00074 tasks=250 | per-seed h0:+14.4 h1:+12.0 h2:+12.4
+    round1 vs relabel  G50  +10.1 [+6.3, +14.1] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+8.0 h1:+9.2 h2:+13.2
+    round1 vs relabel  G100 +8.4 [+4.3, +12.5] p=0.00012 holm=0.0082 tasks=250 | per-seed h0:+6.4 h1:+8.4 h2:+10.4
+    round1 vs relabel  G150 +10.5 [+6.5, +14.7] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+8.8 h1:+13.6 h2:+9.2
+    ctrl2x vs round1   G25  +3.3 [-0.7, +7.5] p=0.13 holm=1 tasks=250 | per-seed h0:+0.8 h1:+4.8 h2:+4.4
+    ctrl2x vs round1   G50  -2.1 [-5.5, +1.3] p=0.25 holm=1 tasks=250 | per-seed h0:-0.4 h1:-1.2 h2:-4.8
+    ctrl2x vs round1   G100 +3.5 [-0.4, +7.3] p=0.092 holm=1 tasks=250 | per-seed h0:+10.4 h1:+1.2 h2:-1.2
+    ctrl2x vs round1   G150 +0.7 [-2.7, +4.1] p=0.76 holm=1 tasks=250 | per-seed h0:+0.4 h1:-0.4 h2:+2.0
+    round2 vs round1   G25  +5.2 [+1.3, +9.1] p=0.011 holm=0.55 tasks=250 | per-seed h0:+5.2 h1:+5.6 h2:+4.8
+    round2 vs round1   G50  +3.2 [-0.7, +6.9] p=0.12 holm=1 tasks=250 | per-seed h0:+4.8 h1:+5.6 h2:-0.8
+    round2 vs round1   G100 +1.1 [-2.9, +4.9] p=0.64 holm=1 tasks=250 | per-seed h0:+2.4 h1:+1.6 h2:-0.8
+    round2 vs round1   G150 -2.9 [-6.3, +0.4] p=0.097 holm=1 tasks=250 | per-seed h0:-0.4 h1:-4.8 h2:-3.6
+  pooled-over-G both_vs_hier           tasks=1000  +8.7 [+6.5, +10.9] p=5e-06
+  pooled-over-G both_vs_l1             tasks=1000  -1.4 [-3.2, +0.5] p=0.16
+  pooled-over-G both_vs_phi            tasks=1000  +8.2 [+6.1, +10.2] p=5e-06
+  pooled-over-G ctrl2x_vs_round1       tasks=1000  +1.3 [-0.6, +3.2] p=0.17
+  pooled-over-G flat_l1_vs_flat        tasks=1000  +3.0 [+0.4, +5.5] p=0.024
+  pooled-over-G hier_vs_flat           tasks=1000  +1.0 [-1.6, +3.7] p=0.46
+  pooled-over-G kappa_vs_hier          tasks=1000  -1.8 [-3.5, -0.1] p=0.046
+  pooled-over-G l1_exp_vs_hier         tasks=1000  -1.3 [-3.2, +0.6] p=0.2
+  pooled-over-G l1_vs_hier             tasks=1000 +10.1 [+7.9, +12.2] p=5e-06
+  pooled-over-G l1_vs_l1_exp           tasks=1000 +11.4 [+9.2, +13.6] p=5e-06
+  pooled-over-G phi_exp_vs_hier        tasks=1000  -0.5 [-1.9, +0.9] p=0.54
+  pooled-over-G phi_vs_hier            tasks=1000  +0.5 [-1.3, +2.4] p=0.59
+  pooled-over-G phi_vs_kappa           tasks=1000  +2.3 [+0.4, +4.3] p=0.022
+  pooled-over-G phi_vs_phi_exp         tasks=1000  +1.0 [-0.9, +2.9] p=0.32
+  pooled-over-G phi_vs_relabel         tasks=1000  +1.0 [-0.9, +2.8] p=0.33
+  pooled-over-G relabel_vs_hier        tasks=1000  -0.4 [-2.0, +1.2] p=0.62
+  pooled-over-G round1_vs_hier         tasks=1000 +10.1 [+7.9, +12.2] p=5e-06
+  pooled-over-G round1_vs_kappa        tasks=1000 +11.9 [+9.6, +14.2] p=5e-06
+  pooled-over-G round1_vs_relabel      tasks=1000 +10.5 [+8.3, +12.7] p=5e-06
+  pooled-over-G round2_vs_ctrl2x       tasks=1000  +0.3 [-1.7, +2.3] p=0.79
+  pooled-over-G round2_vs_hier         tasks=1000 +11.7 [+9.5, +13.9] p=5e-06
+  pooled-over-G round2_vs_round1       tasks=1000  +1.6 [-0.2, +3.5] p=0.093
+  route route_r0_h0      competence 2.1% high=False low=True
+  route route_r1_h0      competence 4.1% high=False low=True
+  route route_r0_h1      competence 1.8% high=False low=True
+  route route_r1_h1      competence 2.5% high=False low=True
+  route route_r0_h2      competence 1.9% high=False low=True
+  route route_r1_h2      competence 3.2% high=False low=True
+  competence share of failures: min 1.8% max 4.1%
+  attr hier     G100 reached  36.3% competence   0.8% dynamics  62.9% (of failures: competence 1.2%)
+  attr hier     G150 reached  33.3% competence   1.0% dynamics  65.7% (of failures: competence 1.5%)
+  attr phi_exp  G100 reached  36.3% competence   0.7% dynamics  63.0% (of failures: competence 1.1%)
+  attr phi_exp  G150 reached  34.7% competence   1.3% dynamics  64.0% (of failures: competence 1.9%)
+  attr phi      G100 reached  43.6% competence   1.4% dynamics  55.0% (of failures: competence 2.5%)
+  attr phi      G150 reached  43.3% competence   1.4% dynamics  55.3% (of failures: competence 2.4%)
+  attr l1       G100 reached  41.3% competence   2.6% dynamics  56.1% (of failures: competence 4.5%)
+  attr l1       G150 reached  39.2% competence   2.9% dynamics  57.9% (of failures: competence 4.7%)
+  attr both     G100 reached  46.0% competence   2.1% dynamics  52.0% (of failures: competence 3.8%)
+  attr both     G150 reached  44.9% competence   2.0% dynamics  53.1% (of failures: competence 3.6%)
+  attr ours1    G100 reached  41.8% competence   5.2% dynamics  53.0% (of failures: competence 8.9%)
+  attr ours1    G150 reached  41.6% competence   4.8% dynamics  53.6% (of failures: competence 8.2%)
+  dagger pi0: M0: agent 102.6 expert 1.3 (n=3)  M1: agent 15.3 expert 2.1 (n=3)  M2: agent 12.1 expert 2.4 (n=3)
+  dagger pi1: M0: agent 60.4 expert 1.3 (n=3)  M1: agent 78.0 expert 2.1 (n=3)  M2: agent 27.1 expert 2.4 (n=3)
+  dagger pi2: M0: agent 61.6 expert 1.3 (n=3)  M1: agent 56.7 expert 2.1 (n=3)  M2: agent 69.2 expert 2.4 (n=3)
+  landing prediction error (mean over 3 seeds): subgoal 109.6  low_level_model 106.6  phi 56.9
+===================== pointmaze
+H1 seeds [0, 1, 2]
+  demo           mean     1.3  per-seed [1.3, 1.2, 1.3]
+  agent          mean   270.8  per-seed [271.4, 272.0, 268.9]
+  stay           mean   222.2  per-seed [226.0, 219.5, 221.1]
+  phix           mean   271.0  per-seed [271.6, 272.2, 269.1]
+  phi            mean   106.1  per-seed [109.6, 103.4, 105.1]
+  ll_demo        mean     1.2  per-seed [1.2, 1.2, 1.2]
+  ll_agent       mean    80.5  per-seed [83.2, 79.9, 78.5]
+  ll_adapt_demo  mean    79.5  per-seed [82.9, 79.1, 76.5]
+  ll_adapt       mean     6.6  per-seed [6.4, 7.3, 6.1]
+  ratio agent/demo (means) 210.2x per-seed [203.1, 218.7, 209.4]; medians 531x per-seed [511, 546, 536]
+  low-level ratio agent/demo 68.6x per-seed [70.9, 68.1, 66.9]
+  success flat         25:29.6 (sd 0.0, seeds 1) | 50:11.2 (sd 0.0, seeds 1) | 100:4.8 (sd 0.0, seeds 1) | 150:5.6 (sd 0.0, seeds 1)
+  success hier         25:31.3 (sd 0.2, seeds 3) | 50:15.5 (sd 0.8, seeds 3) | 100:7.5 (sd 0.2, seeds 3) | 150:9.2 (sd 0.4, seeds 3)
+  success phi_exp      25:31.3 (sd 0.2, seeds 3) | 50:16.0 (sd 0.7, seeds 3) | 100:7.1 (sd 0.6, seeds 3) | 150:9.7 (sd 0.6, seeds 3)
+  success phi          25:46.7 (sd 4.4, seeds 3) | 50:39.3 (sd 0.5, seeds 3) | 100:35.3 (sd 2.0, seeds 3) | 150:46.5 (sd 1.2, seeds 3)
+  success kappa        25:31.6 (sd 0.4, seeds 3) | 50:18.4 (sd 1.1, seeds 3) | 100:8.4 (sd 0.4, seeds 3) | 150:10.4 (sd 1.6, seeds 3)
+  success relabel      25:31.6 (sd 0.0, seeds 3) | 50:15.7 (sd 1.0, seeds 3) | 100:8.3 (sd 0.2, seeds 3) | 150:11.2 (sd 1.1, seeds 3)
+  success l1_exp       25:30.5 (sd 0.2, seeds 3) | 50:14.5 (sd 0.6, seeds 3) | 100:7.2 (sd 0.8, seeds 3) | 150:11.2 (sd 0.7, seeds 3)
+  success l1           25:26.1 (sd 0.2, seeds 3) | 50:13.7 (sd 0.2, seeds 3) | 100:6.0 (sd 0.7, seeds 3) | 150:9.2 (sd 0.8, seeds 3)
+  success flat_l1      25:26.3 (sd 0.2, seeds 3) | 50:9.7 (sd 0.2, seeds 3) | 100:3.3 (sd 0.5, seeds 3) | 150:5.7 (sd 0.2, seeds 3)
+  success both         25:45.7 (sd 4.8, seeds 3) | 50:39.7 (sd 1.5, seeds 3) | 100:32.1 (sd 1.3, seeds 3) | 150:40.3 (sd 1.4, seeds 3)
+  success round1       25:46.7 (sd 4.4, seeds 3) | 50:39.3 (sd 0.5, seeds 3) | 100:35.3 (sd 2.0, seeds 3) | 150:46.5 (sd 1.2, seeds 3)
+  success ctrl2x       25:55.2 (sd 2.5, seeds 3) | 50:49.3 (sd 1.2, seeds 3) | 100:46.5 (sd 1.8, seeds 3) | 150:56.1 (sd 0.9, seeds 3)
+  success round2       25:57.5 (sd 1.0, seeds 3) | 50:53.5 (sd 2.7, seeds 3) | 100:55.5 (sd 2.6, seeds 3) | 150:61.2 (sd 2.8, seeds 3)
+    round2 vs ctrl2x   G25  +2.3 [-1.1, +5.7] p=0.22 holm=1 tasks=250 | per-seed h0:-1.6 h1:+4.4 h2:+4.0
+    round2 vs ctrl2x   G50  +4.1 [-0.0, +8.1] p=0.056 holm=1 tasks=250 | per-seed h0:+3.2 h1:+2.8 h2:+6.4
+    round2 vs ctrl2x   G100 +8.9 [+5.3, +12.7] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+6.4 h1:+7.2 h2:+13.2
+    round2 vs ctrl2x   G150 +5.1 [+1.6, +8.5] p=0.0062 holm=0.21 tasks=250 | per-seed h0:+0.8 h1:+6.8 h2:+7.6
+   flat_l1 vs flat     G25  -3.3 [-6.0, -0.9] p=0.012 holm=0.37 tasks=250 | per-seed h0:-3.2 h1:-3.2 h2:-3.6
+   flat_l1 vs flat     G50  -1.5 [-2.9, -0.3] p=0.062 holm=1 tasks=250 | per-seed h0:-1.6 h1:-1.2 h2:-1.6
+   flat_l1 vs flat     G100 -1.5 [-3.2, -0.0] p=0.12 holm=1 tasks=250 | per-seed h0:-1.2 h1:-2.0 h2:-1.2
+   flat_l1 vs flat     G150 +0.1 [-1.5, +1.7] p=1 holm=1 tasks=250 | per-seed h0:+0.4 h1:+0.0 h2:+0.0
+      hier vs flat     G25  +1.7 [-0.7, +4.1] p=0.18 holm=1 tasks=250 | per-seed h0:+1.6 h1:+1.6 h2:+2.0
+      hier vs flat     G50  +4.3 [+2.0, +6.7] p=0.00027 holm=0.011 tasks=250 | per-seed h0:+5.2 h1:+3.6 h2:+4.0
+      hier vs flat     G100 +2.7 [+0.8, +4.5] p=0.0048 holm=0.16 tasks=250 | per-seed h0:+2.4 h1:+2.8 h2:+2.8
+      hier vs flat     G150 +3.6 [+1.5, +5.9] p=0.0011 holm=0.039 tasks=250 | per-seed h0:+4.0 h1:+3.2 h2:+3.6
+      both vs hier     G25  +14.4 [+9.3, +19.5] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+12.8 h1:+20.0 h2:+10.4
+      both vs hier     G50  +24.3 [+20.0, +28.7] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+24.4 h1:+25.6 h2:+22.8
+      both vs hier     G100 +24.7 [+20.4, +29.1] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+26.4 h1:+23.6 h2:+24.0
+      both vs hier     G150 +31.1 [+26.7, +35.6] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+30.8 h1:+32.8 h2:+29.6
+     kappa vs hier     G25  +0.3 [+0.0, +0.7] p=0.5 holm=1 tasks=250 | per-seed h0:+0.4 h1:+0.0 h2:+0.4
+     kappa vs hier     G50  +2.9 [+0.3, +5.6] p=0.036 holm=1 tasks=250 | per-seed h0:+2.4 h1:+4.4 h2:+2.0
+     kappa vs hier     G100 +0.9 [-0.7, +2.7] p=0.37 holm=1 tasks=250 | per-seed h0:+1.6 h1:+0.4 h2:+0.8
+     kappa vs hier     G150 +1.2 [-0.4, +2.9] p=0.23 holm=1 tasks=250 | per-seed h0:+2.4 h1:+1.6 h2:-0.4
+        l1 vs hier     G25  -5.2 [-8.4, -2.3] p=0.001 holm=0.036 tasks=250 | per-seed h0:-5.2 h1:-4.8 h2:-5.6
+        l1 vs hier     G50  -1.7 [-3.9, +0.1] p=0.12 holm=1 tasks=250 | per-seed h0:-2.8 h1:-1.2 h2:-1.2
+        l1 vs hier     G100 -1.5 [-3.7, +0.5] p=0.23 holm=1 tasks=250 | per-seed h0:-1.6 h1:-0.8 h2:-2.0
+        l1 vs hier     G150 +0.0 [-2.3, +2.4] p=1 holm=1 tasks=250 | per-seed h0:-1.2 h1:+0.4 h2:+0.8
+    l1_exp vs hier     G25  -0.8 [-3.6, +2.0] p=0.78 holm=1 tasks=250 | per-seed h0:-0.8 h1:-0.8 h2:-0.8
+    l1_exp vs hier     G50  -0.9 [-3.1, +1.2] p=0.46 holm=1 tasks=250 | per-seed h0:-1.2 h1:-0.8 h2:-0.8
+    l1_exp vs hier     G100 -0.3 [-1.7, +1.2] p=0.86 holm=1 tasks=250 | per-seed h0:+0.0 h1:+0.4 h2:-1.2
+    l1_exp vs hier     G150 +2.0 [+0.1, +4.0] p=0.057 holm=1 tasks=250 | per-seed h0:+0.8 h1:+2.8 h2:+2.4
+       phi vs hier     G25  +15.3 [+10.7, +20.0] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+12.0 h1:+20.4 h2:+13.6
+       phi vs hier     G50  +23.9 [+19.6, +28.1] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+23.2 h1:+24.0 h2:+24.4
+       phi vs hier     G100 +27.9 [+23.6, +32.1] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+26.8 h1:+30.0 h2:+26.8
+       phi vs hier     G150 +37.3 [+32.7, +42.0] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+38.0 h1:+36.4 h2:+37.6
+   phi_exp vs hier     G25  +0.0 [+0.0, +0.0] p=1 holm=1 tasks=250 | per-seed h0:+0.0 h1:+0.0 h2:+0.0
+   phi_exp vs hier     G50  +0.5 [-0.8, +2.0] p=0.59 holm=1 tasks=250 | per-seed h0:+0.0 h1:+0.4 h2:+1.2
+   phi_exp vs hier     G100 -0.4 [-1.6, +0.8] p=0.68 holm=1 tasks=250 | per-seed h0:+0.4 h1:-0.4 h2:-1.2
+   phi_exp vs hier     G150 +0.5 [-0.7, +1.9] p=0.54 holm=1 tasks=250 | per-seed h0:+0.0 h1:+1.6 h2:+0.0
+   relabel vs hier     G25  +0.3 [+0.0, +0.8] p=1 holm=1 tasks=250 | per-seed h0:+0.4 h1:+0.4 h2:+0.0
+   relabel vs hier     G50  +0.3 [-1.3, +1.9] p=0.88 holm=1 tasks=250 | per-seed h0:-1.6 h1:+2.0 h2:+0.4
+   relabel vs hier     G100 +0.8 [-0.5, +2.1] p=0.35 holm=1 tasks=250 | per-seed h0:+0.8 h1:+0.8 h2:+0.8
+   relabel vs hier     G150 +2.0 [+0.3, +3.9] p=0.039 holm=1 tasks=250 | per-seed h0:+2.0 h1:+1.2 h2:+2.8
+    round1 vs hier     G25  +15.3 [+10.7, +20.0] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+12.0 h1:+20.4 h2:+13.6
+    round1 vs hier     G50  +23.9 [+19.7, +28.3] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+23.2 h1:+24.0 h2:+24.4
+    round1 vs hier     G100 +27.9 [+23.6, +32.3] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+26.8 h1:+30.0 h2:+26.8
+    round1 vs hier     G150 +37.3 [+32.8, +42.0] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+38.0 h1:+36.4 h2:+37.6
+    round2 vs hier     G25  +26.1 [+20.9, +31.5] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+25.2 h1:+26.4 h2:+26.8
+    round2 vs hier     G50  +38.0 [+33.3, +42.7] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+34.8 h1:+38.0 h2:+41.2
+    round2 vs hier     G100 +48.0 [+43.1, +52.9] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+45.6 h1:+48.0 h2:+50.4
+    round2 vs hier     G150 +52.0 [+47.1, +56.9] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+48.4 h1:+53.6 h2:+54.0
+       phi vs kappa    G25  +15.1 [+10.3, +19.9] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+11.6 h1:+20.4 h2:+13.2
+       phi vs kappa    G50  +20.9 [+16.5, +25.3] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+20.8 h1:+19.6 h2:+22.4
+       phi vs kappa    G100 +26.9 [+22.7, +31.3] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+25.2 h1:+29.6 h2:+26.0
+       phi vs kappa    G150 +36.1 [+31.7, +40.5] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+35.6 h1:+34.8 h2:+38.0
+    round1 vs kappa    G25  +15.1 [+10.4, +19.9] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+11.6 h1:+20.4 h2:+13.2
+    round1 vs kappa    G50  +20.9 [+16.5, +25.5] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+20.8 h1:+19.6 h2:+22.4
+    round1 vs kappa    G100 +26.9 [+22.8, +31.3] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+25.2 h1:+29.6 h2:+26.0
+    round1 vs kappa    G150 +36.1 [+31.9, +40.7] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+35.6 h1:+34.8 h2:+38.0
+      both vs l1       G25  +19.6 [+15.5, +23.7] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+18.0 h1:+24.8 h2:+16.0
+      both vs l1       G50  +26.0 [+21.9, +30.1] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+27.2 h1:+26.8 h2:+24.0
+      both vs l1       G100 +26.1 [+22.1, +30.3] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+28.0 h1:+24.4 h2:+26.0
+      both vs l1       G150 +31.1 [+26.8, +35.5] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+32.0 h1:+32.4 h2:+28.8
+        l1 vs l1_exp   G25  -4.4 [-7.1, -2.0] p=0.00064 holm=0.024 tasks=250 | per-seed h0:-4.4 h1:-4.0 h2:-4.8
+        l1 vs l1_exp   G50  -0.8 [-3.2, +1.6] p=0.59 holm=1 tasks=250 | per-seed h0:-1.6 h1:-0.4 h2:-0.4
+        l1 vs l1_exp   G100 -1.2 [-3.5, +0.8] p=0.33 holm=1 tasks=250 | per-seed h0:-1.6 h1:-1.2 h2:-0.8
+        l1 vs l1_exp   G150 -2.0 [-4.3, +0.1] p=0.087 holm=1 tasks=250 | per-seed h0:-2.0 h1:-2.4 h2:-1.6
+      both vs phi      G25  -0.9 [-3.9, +2.0] p=0.59 holm=1 tasks=250 | per-seed h0:+0.8 h1:-0.4 h2:-3.2
+      both vs phi      G50  +0.4 [-2.7, +3.5] p=0.87 holm=1 tasks=250 | per-seed h0:+1.2 h1:+1.6 h2:-1.6
+      both vs phi      G100 -3.2 [-6.8, +0.4] p=0.096 holm=1 tasks=250 | per-seed h0:-0.4 h1:-6.4 h2:-2.8
+      both vs phi      G150 -6.3 [-9.7, -2.7] p=0.00062 holm=0.024 tasks=250 | per-seed h0:-7.2 h1:-3.6 h2:-8.0
+       phi vs phi_exp  G25  +15.3 [+10.7, +20.0] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+12.0 h1:+20.4 h2:+13.6
+       phi vs phi_exp  G50  +23.3 [+19.2, +27.6] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+23.2 h1:+23.6 h2:+23.2
+       phi vs phi_exp  G100 +28.3 [+24.1, +32.7] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+26.4 h1:+30.4 h2:+28.0
+       phi vs phi_exp  G150 +36.8 [+32.1, +41.6] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+38.0 h1:+34.8 h2:+37.6
+       phi vs relabel  G25  +15.1 [+10.5, +19.7] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+11.6 h1:+20.0 h2:+13.6
+       phi vs relabel  G50  +23.6 [+19.3, +28.0] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+24.8 h1:+22.0 h2:+24.0
+       phi vs relabel  G100 +27.1 [+22.9, +31.3] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+26.0 h1:+29.2 h2:+26.0
+       phi vs relabel  G150 +35.3 [+30.8, +40.0] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+36.0 h1:+35.2 h2:+34.8
+    round1 vs relabel  G25  +15.1 [+10.4, +19.7] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+11.6 h1:+20.0 h2:+13.6
+    round1 vs relabel  G50  +23.6 [+19.3, +28.0] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+24.8 h1:+22.0 h2:+24.0
+    round1 vs relabel  G100 +27.1 [+22.9, +31.3] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+26.0 h1:+29.2 h2:+26.0
+    round1 vs relabel  G150 +35.3 [+30.8, +40.0] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+36.0 h1:+35.2 h2:+34.8
+    ctrl2x vs round1   G25  +8.5 [+4.9, +12.3] p=1e-05 holm=0.00044 tasks=250 | per-seed h0:+14.8 h1:+1.6 h2:+9.2
+    ctrl2x vs round1   G50  +10.0 [+6.3, +13.7] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+8.4 h1:+11.2 h2:+10.4
+    ctrl2x vs round1   G100 +11.2 [+7.3, +15.2] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+12.4 h1:+10.8 h2:+10.4
+    ctrl2x vs round1   G150 +9.6 [+5.9, +13.3] p=1e-05 holm=0.00044 tasks=250 | per-seed h0:+9.6 h1:+10.4 h2:+8.8
+    round2 vs round1   G25  +10.8 [+7.1, +14.5] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+13.2 h1:+6.0 h2:+13.2
+    round2 vs round1   G50  +14.1 [+9.9, +18.5] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+11.6 h1:+14.0 h2:+16.8
+    round2 vs round1   G100 +20.1 [+16.1, +24.3] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+18.8 h1:+18.0 h2:+23.6
+    round2 vs round1   G150 +14.7 [+10.9, +18.4] p=5e-06 holm=0.00044 tasks=250 | per-seed h0:+10.4 h1:+17.2 h2:+16.4
+  pooled-over-G both_vs_hier           tasks=1000 +23.6 [+21.3, +25.9] p=5e-06
+  pooled-over-G both_vs_l1             tasks=1000 +25.7 [+23.6, +27.8] p=5e-06
+  pooled-over-G both_vs_phi            tasks=1000  -2.5 [-4.1, -0.8] p=0.0033
+  pooled-over-G ctrl2x_vs_round1       tasks=1000  +9.8 [+8.0, +11.7] p=5e-06
+  pooled-over-G flat_l1_vs_flat        tasks=1000  -1.5 [-2.5, -0.6] p=0.0013
+  pooled-over-G hier_vs_flat           tasks=1000  +3.1 [+2.0, +4.2] p=5e-06
+  pooled-over-G kappa_vs_hier          tasks=1000  +1.3 [+0.4, +2.3] p=0.0042
+  pooled-over-G l1_exp_vs_hier         tasks=1000  +0.0 [-1.1, +1.0] p=1
+  pooled-over-G l1_vs_hier             tasks=1000  -2.1 [-3.3, -0.9] p=0.00073
+  pooled-over-G l1_vs_l1_exp           tasks=1000  -2.1 [-3.3, -1.0] p=0.00041
+  pooled-over-G phi_exp_vs_hier        tasks=1000  +0.2 [-0.4, +0.7] p=0.65
+  pooled-over-G phi_vs_hier            tasks=1000 +26.1 [+23.8, +28.4] p=5e-06
+  pooled-over-G phi_vs_kappa           tasks=1000 +24.8 [+22.5, +27.1] p=5e-06
+  pooled-over-G phi_vs_phi_exp         tasks=1000 +25.9 [+23.7, +28.2] p=5e-06
+  pooled-over-G phi_vs_relabel         tasks=1000 +25.3 [+23.0, +27.6] p=5e-06
+  pooled-over-G relabel_vs_hier        tasks=1000  +0.8 [+0.1, +1.6] p=0.027
+  pooled-over-G round1_vs_hier         tasks=1000 +26.1 [+23.8, +28.4] p=5e-06
+  pooled-over-G round1_vs_kappa        tasks=1000 +24.8 [+22.5, +27.0] p=5e-06
+  pooled-over-G round1_vs_relabel      tasks=1000 +25.3 [+23.0, +27.5] p=5e-06
+  pooled-over-G round2_vs_ctrl2x       tasks=1000  +5.1 [+3.3, +6.9] p=5e-06
+  pooled-over-G round2_vs_hier         tasks=1000 +41.0 [+38.4, +43.6] p=5e-06
+  pooled-over-G round2_vs_round1       tasks=1000 +14.9 [+12.9, +16.9] p=5e-06
+  route route_r0_h0      competence 74.7% high=True low=False
+  route route_r1_h0      competence 51.7% high=True low=False
+  route route_r0_h1      competence 76.5% high=True low=False
+  route route_r1_h1      competence 51.4% high=True low=False
+  route route_r0_h2      competence 77.8% high=True low=False
+  route route_r1_h2      competence 50.8% high=True low=False
+  competence share of failures: min 50.8% max 77.8%
+  attr hier     G100 reached  11.8% competence  65.8% dynamics  22.5% (of failures: competence 74.5%)
+  attr hier     G150 reached  10.1% competence  63.8% dynamics  26.1% (of failures: competence 71.0%)
+  attr phi_exp  G100 reached  12.2% competence  63.8% dynamics  24.0% (of failures: competence 72.6%)
+  attr phi_exp  G150 reached  10.5% competence  64.1% dynamics  25.4% (of failures: competence 71.6%)
+  attr phi      G100 reached  24.0% competence  39.4% dynamics  36.7% (of failures: competence 51.8%)
+  attr phi      G150 reached  20.0% competence  41.0% dynamics  39.0% (of failures: competence 51.2%)
+  attr l1       G100 reached  12.6% competence  82.2% dynamics   5.2% (of failures: competence 94.1%)
+  attr l1       G150 reached  10.4% competence  83.7% dynamics   5.9% (of failures: competence 93.4%)
+  attr both     G100 reached  25.4% competence  61.1% dynamics  13.5% (of failures: competence 81.9%)
+  attr both     G150 reached  23.5% competence  62.1% dynamics  14.3% (of failures: competence 81.2%)
+  attr ours1    G100 reached  29.1% competence  36.7% dynamics  34.2% (of failures: competence 51.8%)
+  attr ours1    G150 reached  23.9% competence  38.3% dynamics  37.8% (of failures: competence 50.3%)
+  landing prediction error (mean over 3 seeds): subgoal 270.8  low_level_model 85.7  phi 106.1
+===================== libero
+  route route_r0_h0      competence 0.0% high=False low=True
+  route route_r1_h0      competence 0.0% high=False low=True
+  route route_r0_h1      competence 0.0% high=False low=True
+  route route_r1_h1      competence 0.0% high=False low=True
+  route route_r0_h2      competence 0.0% high=False low=True
+  route route_r1_h2      competence 0.0% high=False low=True
+  competence share of failures: min 0.0% max 0.0%
+  attr hier     G100 reached  87.7% competence   0.0% dynamics  12.3% (of failures: competence 0.0%)
+  attr phi      G100 reached  86.9% competence   0.0% dynamics  13.1% (of failures: competence 0.0%)
+  attr l1       G100 reached  91.5% competence   0.0% dynamics   8.5% (of failures: competence 0.0%)
+  attr both     G100 reached  91.3% competence   0.2% dynamics   8.6% (of failures: competence 1.8%)
+  attr ours1    G100 reached  93.5% competence   0.1% dynamics   6.4% (of failures: competence 1.1%)
+===================== maze (official HWM)
+  high level on demonstrator data, 1 macro-step: RMS 0.348 cells (squared 0.121)
+  medium: success 0.900; agent lands 0.531 cells RMS (squared 0.282) from its subgoal; prober error 0.250 cells (mean)
+  medium attribution: segments 1258; medians miss 0.158, planned miss 0.100, model error 0.053 cells^2; level-1 prober error at plan start 0.047 cells RMS; competence share median 0.69
+    tau0.5: reached 65.1%  competence share of failures 82.2%
+    tau0.75: reached 87.9%  competence share of failures 93.4%
+    tau1.0: reached 95.1%  competence share of failures 95.2%
+  hard: success 0.900; agent lands 0.517 cells RMS (squared 0.267) from its subgoal; prober error 0.238 cells (mean)
+  hard attribution: segments 1601; medians miss 0.161, planned miss 0.093, model error 0.055 cells^2; level-1 prober error at plan start 0.049 cells RMS; competence share median 0.65
+    tau0.5: reached 65.3%  competence share of failures 76.9%
+    tau0.75: reached 88.7%  competence share of failures 86.7%
+    tau1.0: reached 96.0%  competence share of failures 95.3%
