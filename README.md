@@ -9,7 +9,7 @@ Jinhao Li<sup>1,2,\*</sup>, Xinche Zhang<sup>2,\*</sup>, Shanghong Xie<sup>2,3,\
 <sup>1</sup>Shenyuan Robotics &nbsp;·&nbsp; <sup>2</sup>Tsinghua University &nbsp;·&nbsp; <sup>3</sup>Peking University<br>
 <sup>\*</sup>Equal contribution &nbsp;·&nbsp; <sup>†</sup>Corresponding author
 
-[![Paper](https://img.shields.io/badge/Paper-coming%20soon-b31b1b?style=flat-square&logo=arxiv&logoColor=white)](#citation)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.04158-b31b1b?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.04158)
 [![License](https://img.shields.io/badge/License-Apache%202.0-1f77b4?style=flat-square)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=flat-square&logo=python&logoColor=white)](#setup)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](#setup)
@@ -145,14 +145,17 @@ Model weights, datasets and raw evaluation logs are too large for this repositor
 <a id="citation"></a>
 ## Citation
 
-The paper will appear on arXiv soon. Until then, please cite:
-
+If you find this work useful, please cite our [paper](https://arxiv.org/abs/2612.04158):
 
 ```bibtex
 @article{li2026lapa,
-  title  = {Plan Where You Land: Closed-Loop Adaptation for Hierarchical World Models},
-  author = {Li, Jinhao and Zhang, Xinche and Xie, Shanghong and Wang, Annan and Ma, Zirong and Ma, Zhiyuan and Liu, Yixuan and Xia, Zhongye and Huo, Tianlin and Song, Sen and Han, Xueqiao},
-  year   = {2026}
+  title         = {Plan Where You Land: Closed-Loop Adaptation for Hierarchical World Models},
+  author        = {Li, Jinhao and Zhang, Xinche and Xie, Shanghong and Wang, Annan and Ma, Zirong and Ma, Zhiyuan and Liu, Yixuan and Xia, Zhongye and Huo, Tianlin and Song, Sen and Han, Xueqiao},
+  year          = {2026},
+  eprint        = {2612.04158},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  journal       = {arXiv preprint arXiv:2612.04158}
 }
 ```
 
